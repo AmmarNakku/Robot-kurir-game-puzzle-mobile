@@ -1,0 +1,436 @@
+fileFormatVersion: 2
+guid: f454cff590c42aa4fa0f43db5cd9e2a3
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3190803027847599788
+    second: Kurir-Robot-Arena_0
+  - first:
+      213: 8174223996454716953
+    second: Kurir-Robot-Arena_1
+  - first:
+      213: 1593289120046299209
+    second: Kurir-Robot-Arena_2
+  - first:
+      213: 2300268521797210987
+    second: Kurir-Robot-Arena_3
+  - first:
+      213: -5996433068297922220
+    second: Kurir-Robot-Arena_4
+  - first:
+      213: -5484418886046005412
+    second: Kurir-Robot-Arena_5
+  - first:
+      213: 4296842942623646847
+    second: Kurir-Robot-Arena_6
+  - first:
+      213: 7223741304948897385
+    second: Kurir-Robot-Arena_7
+  - first:
+      213: 5682090347679180653
+    second: Kurir-Robot-Arena_8
+  - first:
+      213: -426112450933646314
+    second: Kurir-Robot-Arena_9
+  - first:
+      213: 5194860102734553175
+    second: Kurir-Robot-Arena_10
+  - first:
+      213: 1445181902725229304
+    second: Kurir-Robot-Arena_11
+  - first:
+      213: 6405893366571746215
+    second: Kurir-Robot-Arena_12
+  - first:
+      213: -6427114651655519672
+    second: Kurir-Robot-Arena_13
+  - first:
+      213: -8915181151786970769
+    second: Kurir-Robot-Arena_14
+  - first:
+      213: -2330683366818321395
+    second: Kurir-Robot-Arena_15
+  - first:
+      213: 5657829070116518973
+    second: Kurir-Robot-Arena_16
+  - first:
+      213: -2322552422848685527
+    second: Kurir-Robot-Arena_17
+  - first:
+      213: -1743505893076725971
+    second: Kurir-Robot-Arena_18
+  - first:
+      213: -8570211580435242968
+    second: Kurir-Robot-Arena_19
+  - first:
+      213: -6178460251229324877
+    second: Kurir-Robot-Arena_20
+  - first:
+      213: -727758064052164578
+    second: Kurir-Robot-Arena_21
+  - first:
+      213: -649987916313018101
+    second: Kurir-Robot-Arena_22
+  - first:
+      213: 6509764286826973231
+    second: Kurir-Robot-Arena_23
+  - first:
+      213: 7650524063707765763
+    second: Kurir-Robot-Arena_24
+  - first:
+      213: 7874651464324323175
+    second: Kurir-Robot-Arena_25
+  - first:
+      213: 7070286997931692638
+    second: Kurir-Robot-Arena_26
+  - first:
+      213: -3100192340781069748
+    second: Kurir-Robot-Arena_27
+  - first:
+      213: -2339672160830819970
+    second: Kurir-Robot-Arena_28
+  - first:
+      213: -987799838704798839
+    second: Kurir-Robot-Arena_29
+  - first:
+      213: 1831044084485641625
+    second: Kurir-Robot-Arena_30
+  - first:
+      213: 8569145648570474428
+    second: Kurir-Robot-Arena_31
+  - first:
+      213: -1813962706165460031
+    second: Kurir-Robot-Arena_32
+  - first:
+      213: -7169011582539679876
+    second: Kurir-Robot-Arena_33
+  - first:
+      213: 502331516046158983
+    second: Kurir-Robot-Arena_34
+  - first:
+      213: 5529294837497048032
+    second: Kurir-Robot-Arena_35
+  - first:
+      213: -7406407091400816081
+    second: Kurir-Robot-Arena_36
+  - first:
+      213: 8036884635721490924
+    second: Kurir-Robot-Arena_37
+  - first:
+      213: -3129368684593193472
+    second: Kurir-Robot-Arena_38
+  - first:
+      213: 2864461526846821064
+    second: Kurir-Robot-Arena_39
+  - first:
+      213: 5389173641157275503
+    second: Kurir-Robot-Arena_40
+  - first:
+      213: -9015028139264229171
+    second: Kurir-Robot-Arena_41
+  - first:
+      213: 6894550030171390351
+    second: Kurir-Robot-Arena_42
+  - first:
+      213: 4512694937379875826
+    second: Kurir-Robot-Arena_43
+  - first:
+      213: 2295223997570637075
+    second: Kurir-Robot-Arena_44
+  - first:
+      213: -4242725977464362921
+    second: Kurir-Robot-Arena_45
+  - first:
+      213: -4159558755718461245
+    second: Kurir-Robot-Arena_46
+  - first:
+      213: 2737445487856136807
+    second: Kurir-Robot-Arena_47
+  - first:
+      213: 4620479881864865202
+    second: Kurir-Robot-Arena_48
+  - first:
+      213: 6291688325646286730
+    second: Kurir-Robot-Arena_49
+  - first:
+      213: -8313036105812255398
+    second: Kurir-Robot-Arena_50
+  - first:
+      213: 2868936043197056600
+    second: Kurir-Robot-Arena_51
+  - first:
+      213: 1996777767828816832
+    second: Kurir-Robot-Arena_52
+  - first:
+      213: -8465076366494972934
+    second: Kurir-Robot-Arena_53
+  - first:
+      213: 444713147521819017
+    second: Kurir-Robot-Arena_54
+  - first:
+      213: 2384230243781298181
+    second: Kurir-Robot-Arena_55
+  - first:
+      213: -5102495096227833952
+    second: Kurir-Robot-Arena_56
+  - first:
+      213: 8653697549026048978
+    second: Kurir-Robot-Arena_57
+  - first:
+      213: 2998523010358902716
+    second: Kurir-Robot-Arena_58
+  - first:
+      213: 4109782114503539406
+    second: Kurir-Robot-Arena_59
+  - first:
+      213: 6437997667841414703
+    second: Kurir-Robot-Arena_60
+  - first:
+      213: -314504643816087553
+    second: Kurir-Robot-Arena_61
+  - first:
+      213: -3817201123965890375
+    second: Kurir-Robot-Arena_62
+  - first:
+      213: -9022324864078007545
+    second: Kurir-Robot-Arena_63
+  - first:
+      213: 3720432726504355240
+    second: Kurir-Robot-Arena_64
+  - first:
+      213: -2289071470005223174
+    second: Kurir-Robot-Arena_65
+  - first:
+      213: -3091913082565874996
+    second: Kurir-Robot-Arena_66
+  - first:
+      213: 3182917273717364600
+    second: Kurir-Robot-Arena_67
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Lantai
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 573
+        width: 357
+        height: 361
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 708bae6889898f6438d4e8e6c091f595
+      internalID: 2025899544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Paket
+      rect:
+        serializedVersion: 2
+        x: 588
+        y: 571
+        width: 358
+        height: 367
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 373101f8b3f5e26498d419215410ef30
+      internalID: -521583948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tujuan
+      rect:
+        serializedVersion: 2
+        x: 1083
+        y: 571
+        width: 365
+        height: 365
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 20faee313a3ae01469dffcbb1fa14adb
+      internalID: 1246410406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dinding
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 74
+        width: 360
+        height: 373
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8814c916fe5415a4c96131cd66a87372
+      internalID: 2112584317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tabrakan
+      rect:
+        serializedVersion: 2
+        x: 555
+        y: 103
+        width: 395
+        height: 332
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f90b11d5832e6324aa59517adefe0154
+      internalID: 2004335020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 7004a345c8714314392da5ce84dc02b3
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Dinding: 2112584317
+      Lantai: 2025899544
+      Paket: -521583948
+      Tabrakan: 2004335020
+      Tujuan: 1246410406
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,319 @@
+using System.Collections;
+using System.Collections.Generic;
+using TMPro;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+using UnityEngine.UI;
+
+namespace KurirRobot
+{
+    [RequireComponent(typeof(Canvas))]
+    public sealed class CourierMenu : MonoBehaviour
+    {
+        [SerializeField] private bool stageSelection;
+        [SerializeField] private TMP_FontAsset font;
+        [SerializeField] private Sprite backdrop;
+        [SerializeField] private Sprite logo;
+        [SerializeField] private Sprite primary;
+        [SerializeField] private Sprite secondary;
+        [SerializeField] private Sprite panel;
+        [SerializeField] private Sprite stageIcon;
+        [SerializeField] private Sprite settingsIcon;
+        [SerializeField] private Sprite exitIcon;
+        [SerializeField] private Sprite lockedIcon;
+        [SerializeField] private Sprite completedIcon;
+        [SerializeField] private Sprite track;
+        [SerializeField] private Sprite fill;
+        [SerializeField] private Sprite thumb;
+        [SerializeField] private Sprite[] stagePreviews;
+
+        private static readonly Color32 Ink = new Color32(26, 44, 64, 255);
+        private static readonly Color32 Paper = new Color32(248, 236, 213, 255);
+        private static readonly Color32 Accent = new Color32(80, 209, 195, 255);
+        private static readonly Color32 MutedArt = new Color32(218, 211, 192, 255);
+        private static readonly Vector2 ReferenceSize = new Vector2(1440, 810);
+        private readonly List<Sprite> generatedSprites = new List<Sprite>();
+        private readonly Button[] mainActions = new Button[3];
+        private CourierAudio sound;
+        private RectTransform layout;
+        private RectTransform settings;
+        private Button openSettings;
+        private Button closeSettings;
+        private Slider music;
+        private Slider effects;
+        private bool navigating;
+        private Sprite primarySkin;
+        private Sprite secondarySkin;
+        private Sprite panelSkin;
+
+        private void Awake()
+        {
+            sound = GetComponent<CourierAudio>();
+            primarySkin = Sliced(primary, 36f);
+            secondarySkin = Sliced(secondary, 36f);
+            panelSkin = Sliced(panel, 50f);
+            var canvas = (RectTransform)transform;
+            var paper = Image(canvas, "Paper", new Rect(), null, Paper);
+            paper.rectTransform.anchorMin = Vector2.zero;
+            paper.rectTransform.anchorMax = Vector2.one;
+            paper.rectTransform.offsetMin = paper.rectTransform.offsetMax = Vector2.zero;
+            layout = Centered(canvas, "MenuLayout");
+            if (stageSelection)
+                BuildStageSelection();
+            else
+                BuildMain();
+        }
+
+        private void Update()
+        {
+            var keyboard = Keyboard.current;
+            if (keyboard == null || !keyboard.escapeKey.wasPressedThisFrame || navigating)
+                return;
+
+            if (settings != null && settings.gameObject.activeSelf)
+                ShowSettings(false);
+            else if (stageSelection)
+                Navigate(CourierFlow.Main);
+        }
+
+        private void BuildMain()
+        {
+            Image(layout, "Backdrop", new Rect(Vector2.zero, ReferenceSize), backdrop, Color.white, preserve: false);
+            Image(layout, "Logo", new Rect(78, 36, 437, 283), logo, Color.white);
+            mainActions[0] = Button(layout, "PilihTahap", new Rect(63, 336, 466, 123), "Pilih Tahap", primarySkin,
+                () => Navigate(CourierFlow.Stages), 48, stageIcon);
+            mainActions[1] = openSettings = Button(layout, "Pengaturan", new Rect(63, 488, 466, 123), "Pengaturan", secondarySkin,
+                () => ShowSettings(true), 46, settingsIcon);
+            mainActions[2] = Button(layout, "Keluar", new Rect(63, 640, 466, 123), "Keluar", secondarySkin,
+                Exit, 46, exitIcon);
+            BuildSettings();
+        }
+
+        private void BuildStageSelection()
+        {
+            Button(layout, "Kembali", new Rect(36, 35, 230, 71), "Kembali", secondarySkin,
+                () => Navigate(CourierFlow.Main), 31, glyph: CourierGlyph.Shape.Arrow);
+            Label(layout, "Heading", new Rect(286, 23, 868, 105), "Pilih Tahap", 79);
+            Image(layout, "Underline", new Rect(493, 131, 454, 6), null, Accent);
+
+            CreateStage(0, "Tutorial", CourierFlow.Tutorial, null, null);
+            CreateStage(1, "Uji Coba", CourierFlow.Trial, CourierFlow.Tutorial, "Tutorial");
+            CreateStage(2, "Final", CourierFlow.Final, CourierFlow.Trial, "Uji Coba");
+        }
+
+        private void CreateStage(int index, string title, string scene, string requiredScene, string requiredLabel)
+        {
+            const float width = 438f;
+            var ready = requiredScene == null || CourierFlow.Completed(requiredScene);
+            var available = ready && CourierFlow.IsAvailable(scene);
+            var completed = CourierFlow.Completed(scene);
+            var bounds = new Rect(37 + index * 464, 184, width, 594);
+            var card = Skin(layout, scene + "Card", bounds, panelSkin, available ? Accent : Color.white).rectTransform;
+            if (available)
+                Skin(card, "Inner", new Rect(8, 8, width - 16, bounds.height - 16), panelSkin, Color.white);
+            Label(card, "StageTitle", new Rect(19, 20, width - 38, 76), title, 55);
+            if (completed)
+                Image(card, "Selesai", new Rect(width - 70, 32, 44, 44), completedIcon, Color.white);
+            Image(card, "Preview", new Rect(25, 111, width - 50, 343), stagePreviews[index],
+                available ? Color.white : MutedArt);
+            var buttonRect = new Rect(25, 477, width - 50, 85);
+            if (available)
+            {
+                Button(card, "Mainkan", buttonRect, completed ? "Main Lagi" : "Mainkan", primarySkin,
+                    () => Navigate(scene), 38, glyph: CourierGlyph.Shape.Play);
+            }
+            else
+            {
+                Status(card, buttonRect, ready ? "Segera Hadir" : "Selesaikan " + requiredLabel, lockedIcon);
+            }
+        }
+
+        private void BuildSettings()
+        {
+            var shade = Image((RectTransform)transform, "PengaturanOverlay", new Rect(), null,
+                new Color(0.09f, 0.14f, 0.21f, 0.65f));
+            shade.raycastTarget = true;
+            settings = shade.rectTransform;
+            settings.anchorMin = Vector2.zero;
+            settings.anchorMax = Vector2.one;
+            settings.offsetMin = settings.offsetMax = Vector2.zero;
+            var content = Centered(settings, "Content");
+            Skin(content, "Panel", new Rect(432, 187, 576, 429), panelSkin, Color.white);
+            Label(content, "Title", new Rect(464, 216, 512, 77), "Pengaturan", 49);
+            Label(content, "MusicLabel", new Rect(478, 324, 182, 44), "Musik", 29, TextAlignmentOptions.MidlineLeft);
+            Label(content, "EffectsLabel", new Rect(478, 400, 182, 44), "Efek Suara", 29, TextAlignmentOptions.MidlineLeft);
+            music = CourierVolumeControl.Add(content, "Musik", new Rect(676, 325, 269, 42),
+                track, fill, thumb, CourierAudio.MusicVolume, CourierAudio.SetMusicVolume);
+            effects = CourierVolumeControl.Add(content, "EfekSuara", new Rect(676, 401, 269, 42),
+                track, fill, thumb, CourierAudio.EffectsVolume, CourierAudio.SetEffectsVolume);
+            closeSettings = Button(content, "Kembali", new Rect(547, 493, 346, 77), "Kembali", primarySkin,
+                () => ShowSettings(false), 33);
+            settings.gameObject.SetActive(false);
+        }
+
+        private void ShowSettings(bool visible)
+        {
+            if (visible)
+            {
+                music.SetValueWithoutNotify(CourierAudio.MusicVolume);
+                effects.SetValueWithoutNotify(CourierAudio.EffectsVolume);
+            }
+            else
+            {
+                PlayerPrefs.Save();
+            }
+            foreach (var action in mainActions)
+                action.interactable = !visible;
+            settings.gameObject.SetActive(visible);
+            var events = EventSystem.current;
+            if (events != null)
+                events.SetSelectedGameObject(visible ? closeSettings.gameObject : openSettings.gameObject);
+        }
+
+        private void Navigate(string scene)
+        {
+            if (navigating || !CourierFlow.IsAvailable(scene))
+                return;
+
+            navigating = true;
+            CourierFlow.Open(scene);
+        }
+
+        private void Exit()
+        {
+            if (navigating)
+                return;
+
+            navigating = true;
+            foreach (var action in mainActions)
+                action.interactable = false;
+            StartCoroutine(FadeAndExit());
+        }
+
+        private IEnumerator FadeAndExit()
+        {
+            const float fadeTime = 0.24f;
+            CourierMusic.FadeOut(fadeTime);
+            yield return new WaitForSecondsRealtime(fadeTime);
+            PlayerPrefs.Save();
+#if UNITY_EDITOR
+            UnityEditor.EditorApplication.ExitPlaymode();
+#else
+            Application.Quit();
+#endif
+        }
+
+        private void Status(RectTransform parent, Rect rect, string title, Sprite icon)
+        {
+            var surface = Skin(parent, "Terkunci", rect, secondarySkin, Color.white).rectTransform;
+            Image(surface, "Icon", new Rect(22, 17, 49, 49), icon, Color.white);
+            Label(surface, "Label", new Rect(82, 0, rect.width - 102, rect.height), title, 25.5f,
+                TextAlignmentOptions.MidlineLeft);
+        }
+
+        private Button Button(RectTransform parent, string name, Rect rect, string title, Sprite skin,
+            UnityEngine.Events.UnityAction action, float size, Sprite icon = null, CourierGlyph.Shape? glyph = null)
+        {
+            var face = Skin(parent, name, rect, skin, Color.white);
+            face.raycastTarget = true;
+            var button = face.gameObject.AddComponent<Button>();
+            button.targetGraphic = face;
+            var colors = button.colors;
+            colors.highlightedColor = new Color32(231, 250, 240, 255);
+            colors.selectedColor = new Color32(231, 250, 240, 255);
+            colors.pressedColor = new Color32(170, 207, 202, 255);
+            button.colors = colors;
+            var withIcon = icon != null || glyph.HasValue;
+            var iconSize = rect.height * 0.54f;
+            var left = withIcon ? iconSize + 38 : 12;
+            Label(face.rectTransform, "Label", new Rect(left, 0, rect.width - left - 12, rect.height), title, size,
+                withIcon ? TextAlignmentOptions.MidlineLeft : TextAlignmentOptions.Center);
+            var iconRect = new Rect(22, (rect.height - iconSize) / 2, iconSize, iconSize);
+            if (icon != null)
+                Image(face.rectTransform, "Icon", iconRect, icon, Color.white);
+            if (glyph.HasValue)
+            {
+                var mark = Region(face.rectTransform, "Icon", iconRect);
+                mark.pivot = new Vector2(0.5f, 0.5f);
+                mark.anchoredPosition = new Vector2(iconRect.center.x, -iconRect.center.y);
+                var graphic = mark.gameObject.AddComponent<CourierGlyph>();
+                graphic.color = Ink;
+                graphic.SetShape(glyph.Value);
+                if (glyph == CourierGlyph.Shape.Arrow)
+                    graphic.Face(Direction.Left);
+            }
+            button.onClick.AddListener(() =>
+            {
+                sound?.Play(CourierAudio.Effect.Click);
+                action();
+            });
+            return button;
+        }
+
+        private TMP_Text Label(RectTransform parent, string name, Rect rect, string value, float size,
+            TextAlignmentOptions alignment = TextAlignmentOptions.Center)
+        {
+            var label = Region(parent, name, rect).gameObject.AddComponent<TextMeshProUGUI>();
+            label.font = font;
+            label.text = value;
+            label.fontSize = size;
+            label.fontStyle = FontStyles.Bold;
+            label.fontWeight = FontWeight.Bold;
+            label.alignment = alignment;
+            label.textWrappingMode = TextWrappingModes.NoWrap;
+            label.color = Ink;
+            label.raycastTarget = false;
+            return label;
+        }
+
+        private Sprite Sliced(Sprite source, float border)
+        {
+            var sprite = Sprite.Create(source.texture, source.rect, new Vector2(0.5f, 0.5f),
+                source.pixelsPerUnit, 0, SpriteMeshType.FullRect, Vector4.one * border, false);
+            generatedSprites.Add(sprite);
+            return sprite;
+        }
+
+        private RectTransform Centered(RectTransform parent, string name)
+        {
+            var region = Region(parent, name, new Rect(Vector2.zero, ReferenceSize));
+            region.anchorMin = region.anchorMax = region.pivot = new Vector2(0.5f, 0.5f);
+            region.anchoredPosition = Vector2.zero;
+            return region;
+        }
+
+        private static Image Skin(RectTransform parent, string name, Rect rect, Sprite sprite, Color tint)
+        {
+            var image = Image(parent, name, rect, sprite, tint, preserve: false);
+            image.type = UnityEngine.UI.Image.Type.Sliced;
+            return image;
+        }
+
+        private static Image Image(RectTransform parent, string name, Rect rect, Sprite sprite, Color tint, bool preserve = true)
+        {
+            var image = Region(parent, name, rect).gameObject.AddComponent<Image>();
+            image.sprite = sprite;
+            image.color = tint;
+            image.preserveAspect = preserve;
+            image.raycastTarget = false;
+            return image;
+        }
+
+        private static RectTransform Region(RectTransform parent, string name, Rect rect)
+        {
+            var region = new GameObject(name, typeof(RectTransform)).GetComponent<RectTransform>();
+            region.SetParent(parent, false);
+            region.anchorMin = region.anchorMax = region.pivot = new Vector2(0, 1);
+            region.anchoredPosition = new Vector2(rect.x, -rect.y);
+            region.sizeDelta = rect.size;
+            return region;
+        }
+
+        private void OnDestroy()
+        {
+            foreach (var sprite in generatedSprites)
+                Destroy(sprite);
+        }
+    }
+}
