@@ -248,13 +248,14 @@ namespace KurirRobot
             Panel(layout, "CountBadge", new Rect(983, 381, 260, 53), Honey, 4);
             count = Label(layout, "CardCount", new Rect(983, 381, 260, 53), "", 32, true);
             var threeRows = capacity > SlotColumns * 2;
-            var slotHeight = threeRows ? 65f : SlotHeight;
-            var rowSpacing = threeRows ? 76f : 105f;
+            var topRow = threeRows ? 448f : 445f;
+            var slotHeight = threeRows ? 60f : SlotHeight;
+            var rowSpacing = threeRows ? 73f : 105f;
             var iconSize = threeRows ? 46f : 58f;
             for (var index = 0; index < cards.Length; index++)
             {
                 var x = left + 37 + index % SlotColumns * 130f;
-                var y = 445 + index / SlotColumns * rowSpacing;
+                var y = topRow + index / SlotColumns * rowSpacing;
                 var slot = Panel(layout, $"Slot_{index + 1}", new Rect(x, y, SlotWidth, slotHeight),
                     Paper, 3, true);
                 slotHits[index] = slot.GetComponent<Image>();
