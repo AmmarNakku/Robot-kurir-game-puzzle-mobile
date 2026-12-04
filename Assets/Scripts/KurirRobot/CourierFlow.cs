@@ -10,10 +10,11 @@ namespace KurirRobot
         internal const string Tutorial = "Tutorial";
         internal const string Trial = "UjiCoba";
         internal const string Final = "Final";
+        private const string CompletionKey = "KurirRobot.Completed.";
 
         internal static bool IsAvailable(string scene) => Application.CanStreamedLevelBeLoaded(scene);
 
-        internal static bool Completed(string scene) => PlayerPrefs.GetInt("KurirRobot.Completed." + scene) == 1;
+        internal static bool Completed(string scene) => PlayerPrefs.GetInt(CompletionKey + scene) == 1;
 
         internal static void RecordCompletion()
         {
@@ -21,7 +22,15 @@ namespace KurirRobot
             if (scene != Tutorial && scene != Trial && scene != Final)
                 return;
 
-            PlayerPrefs.SetInt("KurirRobot.Completed." + scene, 1);
+            PlayerPrefs.SetInt(CompletionKey + scene, 1);
+            PlayerPrefs.Save();
+        }
+
+        internal static void ResetProgress()
+        {
+            PlayerPrefs.DeleteKey(CompletionKey + Tutorial);
+            PlayerPrefs.DeleteKey(CompletionKey + Trial);
+            PlayerPrefs.DeleteKey(CompletionKey + Final);
             PlayerPrefs.Save();
         }
 

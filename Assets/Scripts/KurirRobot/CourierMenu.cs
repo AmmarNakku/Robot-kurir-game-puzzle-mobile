@@ -38,6 +38,10 @@ namespace KurirRobot
         private CourierAudio sound;
         private RectTransform layout;
         private RectTransform settings;
+        private RectTransform resetConfirmation;
+        private Button openReset;
+        private Button cancelReset;
+        private Button[] stageActions;
         private Button openSettings;
         private Button closeSettings;
         private Slider music;
@@ -73,6 +77,8 @@ namespace KurirRobot
 
             if (settings != null && settings.gameObject.activeSelf)
                 ShowSettings(false);
+            else if (resetConfirmation != null && resetConfirmation.gameObject.activeSelf)
+                ShowResetConfirmation(false);
             else if (stageSelection)
                 Navigate(CourierFlow.Main);
         }
@@ -94,12 +100,16 @@ namespace KurirRobot
         {
             Button(layout, "Kembali", new Rect(36, 35, 230, 71), "Kembali", secondarySkin,
                 () => Navigate(CourierFlow.Main), 31, glyph: CourierGlyph.Shape.Arrow);
+            openReset = Button(layout, "ResetProgres", new Rect(1104, 35, 300, 71), "Reset Progres", secondarySkin,
+                () => ShowResetConfirmation(true), 28, glyph: CourierGlyph.Shape.Reset);
             Label(layout, "Heading", new Rect(286, 23, 868, 105), "Pilih Tahap", 79);
             Image(layout, "Underline", new Rect(493, 131, 454, 6), null, Accent);
 
             CreateStage(0, "Tutorial", CourierFlow.Tutorial, null, null);
             CreateStage(1, "Uji Coba", CourierFlow.Trial, CourierFlow.Tutorial, "Tutorial");
             CreateStage(2, "Final", CourierFlow.Final, CourierFlow.Trial, "Uji Coba");
+            stageActions = layout.GetComponentsInChildren<Button>();
+            BuildResetConfirmation();
         }
 
         private void CreateStage(int index, string title, string scene, string requiredScene, string requiredLabel)
@@ -131,14 +141,7 @@ namespace KurirRobot
 
         private void BuildSettings()
         {
-            var shade = Image((RectTransform)transform, "PengaturanOverlay", new Rect(), null,
-                new Color(0.09f, 0.14f, 0.21f, 0.65f));
-            shade.raycastTarget = true;
-            settings = shade.rectTransform;
-            settings.anchorMin = Vector2.zero;
-            settings.anchorMax = Vector2.one;
-            settings.offsetMin = settings.offsetMax = Vector2.zero;
-            var content = Centered(settings, "Content");
+            settings = Modal("PengaturanOverlay", out var content);
             Skin(content, "Panel", new Rect(432, 187, 576, 429), panelSkin, Color.white);
             Label(content, "Title", new Rect(464, 216, 512, 77), "Pengaturan", 49);
             Label(content, "MusicLabel", new Rect(478, 324, 182, 44), "Musik", 29, TextAlignmentOptions.MidlineLeft);
@@ -150,6 +153,47 @@ namespace KurirRobot
             closeSettings = Button(content, "Kembali", new Rect(547, 493, 346, 77), "Kembali", primarySkin,
                 () => ShowSettings(false), 33);
             settings.gameObject.SetActive(false);
+        }
+
+        private void BuildResetConfirmation()
+        {
+            resetConfirmation = Modal("ResetProgresOverlay", out var content);
+            Skin(content, "Panel", new Rect(420, 232, 600, 346), panelSkin, Color.white);
+            Label(content, "Title", new Rect(450, 254, 540, 70), "Reset progres?", 44);
+            Label(content, "Message", new Rect(446, 333, 548, 90),
+                "Uji Coba dan Final akan terkunci lagi.\nTutorial bisa dimainkan dari awal.", 26);
+            cancelReset = Button(content, "Batal", new Rect(457, 457, 249, 74), "Batal", primarySkin,
+                () => ShowResetConfirmation(false), 32);
+            Button(content, "KonfirmasiReset", new Rect(734, 457, 249, 74), "Ya, Reset", secondarySkin,
+                () =>
+                {
+                    CourierFlow.ResetProgress();
+                    Navigate(CourierFlow.Stages);
+                }, 32);
+            resetConfirmation.gameObject.SetActive(false);
+        }
+
+        private void ShowResetConfirmation(bool visible)
+        {
+            foreach (var action in stageActions)
+                action.interactable = !visible;
+            resetConfirmation.gameObject.SetActive(visible);
+            var events = EventSystem.current;
+            if (events != null)
+                events.SetSelectedGameObject(visible ? cancelReset.gameObject : openReset.gameObject);
+        }
+
+        private RectTransform Modal(string name, out RectTransform content)
+        {
+            var shade = Image((RectTransform)transform, name, new Rect(), null,
+                new Color(0.09f, 0.14f, 0.21f, 0.65f));
+            shade.raycastTarget = true;
+            var overlay = shade.rectTransform;
+            overlay.anchorMin = Vector2.zero;
+            overlay.anchorMax = Vector2.one;
+            overlay.offsetMin = overlay.offsetMax = Vector2.zero;
+            content = Centered(overlay, "Content");
+            return overlay;
         }
 
         private void ShowSettings(bool visible)
