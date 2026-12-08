@@ -1,0 +1,638 @@
+fileFormatVersion: 2
+guid: 0f50c9869c47563468eb05049c14662e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2957671016313291317
+    second: Kurir-Robot-UI-Sprites_0
+  - first:
+      213: 3618781601881245501
+    second: Kurir-Robot-UI-Sprites_1
+  - first:
+      213: 8715502128508211292
+    second: Kurir-Robot-UI-Sprites_2
+  - first:
+      213: 1724776487839710103
+    second: Kurir-Robot-UI-Sprites_3
+  - first:
+      213: -2916474760249027014
+    second: Kurir-Robot-UI-Sprites_4
+  - first:
+      213: 4661608738984835213
+    second: Kurir-Robot-UI-Sprites_5
+  - first:
+      213: 8423574664730558714
+    second: Kurir-Robot-UI-Sprites_6
+  - first:
+      213: 6939167042986736628
+    second: Kurir-Robot-UI-Sprites_7
+  - first:
+      213: -8147221876124380606
+    second: Kurir-Robot-UI-Sprites_8
+  - first:
+      213: -4786895529347479503
+    second: Kurir-Robot-UI-Sprites_9
+  - first:
+      213: -6353650028249263507
+    second: Kurir-Robot-UI-Sprites_10
+  - first:
+      213: 7927736202256460104
+    second: Kurir-Robot-UI-Sprites_11
+  - first:
+      213: -1902722768843841234
+    second: Kurir-Robot-UI-Sprites_12
+  - first:
+      213: -4850451673542027013
+    second: Kurir-Robot-UI-Sprites_13
+  - first:
+      213: 3705265319003816027
+    second: Kurir-Robot-UI-Sprites_14
+  - first:
+      213: 2351654192390172205
+    second: Kurir-Robot-UI-Sprites_15
+  - first:
+      213: -994469991480710593
+    second: Kurir-Robot-UI-Sprites_16
+  - first:
+      213: -4240708503022181095
+    second: Kurir-Robot-UI-Sprites_17
+  - first:
+      213: 4151238321056548340
+    second: Kurir-Robot-UI-Sprites_18
+  - first:
+      213: 1633219346440578139
+    second: Kurir-Robot-UI-Sprites_19
+  - first:
+      213: 5191136178388609229
+    second: Kurir-Robot-UI-Sprites_20
+  - first:
+      213: 2761123254484190263
+    second: Kurir-Robot-UI-Sprites_21
+  - first:
+      213: 6947830352624886783
+    second: Kurir-Robot-UI-Sprites_22
+  - first:
+      213: -2105289946309603975
+    second: Kurir-Robot-UI-Sprites_23
+  - first:
+      213: -341320992308235661
+    second: Kurir-Robot-UI-Sprites_24
+  - first:
+      213: 7454535294382886257
+    second: Kurir-Robot-UI-Sprites_25
+  - first:
+      213: -4799490279953808948
+    second: Kurir-Robot-UI-Sprites_26
+  - first:
+      213: 3709545495386471810
+    second: Kurir-Robot-UI-Sprites_27
+  - first:
+      213: -1123791421205194743
+    second: Kurir-Robot-UI-Sprites_28
+  - first:
+      213: 6914436945870793037
+    second: Kurir-Robot-UI-Sprites_29
+  - first:
+      213: 6578118801336019346
+    second: Kurir-Robot-UI-Sprites_30
+  - first:
+      213: -1194440841795351492
+    second: Kurir-Robot-UI-Sprites_31
+  - first:
+      213: 1535693708075718510
+    second: Kurir-Robot-UI-Sprites_32
+  - first:
+      213: -8462774532942309677
+    second: Kurir-Robot-UI-Sprites_33
+  - first:
+      213: 56546630348352517
+    second: Kurir-Robot-UI-Sprites_34
+  - first:
+      213: 4278614294686402560
+    second: Kurir-Robot-UI-Sprites_35
+  - first:
+      213: 753670779730876390
+    second: Kurir-Robot-UI-Sprites_36
+  - first:
+      213: 3452872845773806727
+    second: Kurir-Robot-UI-Sprites_37
+  - first:
+      213: 1139553102748104857
+    second: Kurir-Robot-UI-Sprites_38
+  - first:
+      213: 685720533732049961
+    second: Kurir-Robot-UI-Sprites_39
+  - first:
+      213: 4519585626657980548
+    second: Kurir-Robot-UI-Sprites_40
+  - first:
+      213: -1295619629382880799
+    second: Kurir-Robot-UI-Sprites_41
+  - first:
+      213: -5715982385163856368
+    second: Kurir-Robot-UI-Sprites_42
+  - first:
+      213: 6796327984304080522
+    second: Kurir-Robot-UI-Sprites_43
+  - first:
+      213: -6567195239858432529
+    second: Kurir-Robot-UI-Sprites_44
+  - first:
+      213: 6064758350760949717
+    second: Kurir-Robot-UI-Sprites_45
+  - first:
+      213: -2621861876429484673
+    second: Kurir-Robot-UI-Sprites_46
+  - first:
+      213: 8780785372414839502
+    second: Kurir-Robot-UI-Sprites_47
+  - first:
+      213: -5092127467200320649
+    second: Kurir-Robot-UI-Sprites_48
+  - first:
+      213: 5336721596569654723
+    second: Kurir-Robot-UI-Sprites_49
+  - first:
+      213: -733772266965521502
+    second: Kurir-Robot-UI-Sprites_50
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Tombol_Utama_Normal
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 1023
+        width: 281
+        height: 140
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 071a4154de0696246bc3eed6cf0688e2
+      internalID: 849273663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tombol_Utama_Ditekan
+      rect:
+        serializedVersion: 2
+        x: 332
+        y: 1023
+        width: 281
+        height: 140
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e853e349eb69fc34aa97358125b3cbcd
+      internalID: -1442827000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tombol_Utama_Nonaktif
+      rect:
+        serializedVersion: 2
+        x: 641
+        y: 1023
+        width: 281
+        height: 140
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e693386635f74c541b9b87b2e7cfd113
+      internalID: 1946631694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tombol_Sekunder
+      rect:
+        serializedVersion: 2
+        x: 951
+        y: 1023
+        width: 280
+        height: 140
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c70a52b642925bf42a2f056b021dfe9b
+      internalID: -218337342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ikon_Jalankan
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 666
+        width: 244
+        height: 242
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7a423b2fad1dc4442a203543d1c96149
+      internalID: 144106974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ikon_Ulangi
+      rect:
+        serializedVersion: 2
+        x: 350
+        y: 666
+        width: 246
+        height: 242
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0e1e933638d45a042abaa6ed364213cc
+      internalID: -1121901182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ikon_Petunjuk
+      rect:
+        serializedVersion: 2
+        x: 659
+        y: 665
+        width: 246
+        height: 243
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 164be63f777847a4e9836fd331afa789
+      internalID: -1150379185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ikon_Jeda
+      rect:
+        serializedVersion: 2
+        x: 969
+        y: 665
+        width: 246
+        height: 243
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b1de6f02049d5c54bae17bb5101b3ebf
+      internalID: -1918294823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kartu_Atas
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 333
+        width: 212
+        height: 277
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3103a13022351c34fb71b2132e598366
+      internalID: 1811047796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kartu_Kanan
+      rect:
+        serializedVersion: 2
+        x: 366
+        y: 333
+        width: 213
+        height: 277
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 41a76d752d54b30468e9f18d6e6cc996
+      internalID: -636787810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kartu_Bawah
+      rect:
+        serializedVersion: 2
+        x: 675
+        y: 333
+        width: 213
+        height: 277
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 199727de7c657d7438f44a4656c5c1f0
+      internalID: 1967540344
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kartu_Kiri
+      rect:
+        serializedVersion: 2
+        x: 983
+        y: 333
+        width: 215
+        height: 277
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3ff0e62be3855fc47826415ddbc8ad3f
+      internalID: 1333502743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slot_Perintah
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 38
+        width: 249
+        height: 246
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b585758d3a00dd347a1829c9992f664c
+      internalID: -801566410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bingkai_Aktif
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 29
+        width: 261
+        height: 258
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 43715fc1afd87254cb23b256a7251426
+      internalID: -553155512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bingkai_Error
+      rect:
+        serializedVersion: 2
+        x: 651
+        y: 29
+        width: 260
+        height: 258
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 798b7dec9b54f8347ac5b3636e728f77
+      internalID: -1264579313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panel_Hasil
+      rect:
+        serializedVersion: 2
+        x: 964
+        y: 30
+        width: 258
+        height: 257
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9215cce6c4dda664f9db5c9e37148717
+      internalID: 1312377121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 05ccccaf7a82d4641ba29db08e3d0add
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Bingkai_Aktif: -553155512
+      Bingkai_Error: -1264579313
+      Ikon_Jalankan: 144106974
+      Ikon_Jeda: -1918294823
+      Ikon_Petunjuk: -1150379185
+      Ikon_Ulangi: -1121901182
+      Kartu_Atas: 1811047796
+      Kartu_Bawah: 1967540344
+      Kartu_Kanan: -636787810
+      Kartu_Kiri: 1333502743
+      Panel_Hasil: 1312377121
+      Slot_Perintah: -801566410
+      Tombol_Sekunder: -218337342
+      Tombol_Utama_Ditekan: -1442827000
+      Tombol_Utama_Nonaktif: 1946631694
+      Tombol_Utama_Normal: 849273663
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
