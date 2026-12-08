@@ -22,13 +22,22 @@ namespace KurirRobot
             if (trackSprite == null)
                 track.color = new Color32(28, 45, 65, 255);
 
-            var fill = Stretch(track.rectTransform, "Fill", new Vector2(5, 4), new Vector2(-5, -4)).gameObject.AddComponent<Image>();
-            fill.sprite = fillSprite;
-            fill.type = Image.Type.Filled;
-            fill.fillMethod = Image.FillMethod.Horizontal;
+            var fillArea = Stretch(track.rectTransform, "FillArea", new Vector2(10, 4), new Vector2(-10, -4));
+            var fill = Stretch(fillArea, "Fill", Vector2.zero, Vector2.zero).gameObject.AddComponent<RawImage>();
             fill.raycastTarget = false;
-            if (fillSprite == null)
+            if (fillSprite != null)
+            {
+                // Use the straight center of the sprite so the rounded caps never stretch into the bar.
+                var texture = fillSprite.texture;
+                var strip = fillSprite.textureRect;
+                fill.texture = texture;
+                fill.uvRect = new Rect((strip.center.x - 1f) / texture.width, strip.yMin / texture.height,
+                    2f / texture.width, strip.height / texture.height);
+            }
+            else
+            {
                 fill.color = new Color32(82, 199, 184, 255);
+            }
 
             var handleArea = Stretch(area, "HandleArea", new Vector2(15, 0), new Vector2(-15, 0));
             var handleRect = Object(handleArea, "Thumb");

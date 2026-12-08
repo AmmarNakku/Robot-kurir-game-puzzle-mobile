@@ -456,6 +456,7 @@ MonoBehaviour:
   font: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   backdrop: {fileID: 21300000, guid: c64d02af87864ca409065e18a1573d1e, type: 3}
   logo: {fileID: 579568782, guid: 37d49227fce99a141b6f57a173a889f0, type: 3}
+  chatGptLogo: {fileID: 21300000, guid: cf1f72d101f94deba84010e8b9885984, type: 3}
   primary: {fileID: 849273663, guid: 0f50c9869c47563468eb05049c14662e, type: 3}
   secondary: {fileID: -218337342, guid: 0f50c9869c47563468eb05049c14662e, type: 3}
   panel: {fileID: 1312377121, guid: 0f50c9869c47563468eb05049c14662e, type: 3}

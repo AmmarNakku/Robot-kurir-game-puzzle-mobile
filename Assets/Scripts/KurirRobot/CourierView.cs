@@ -131,12 +131,12 @@ namespace KurirRobot
         private void BuildHeader(CourierGame game)
         {
             Panel(layout, "Header", new Rect(29, 23, 1382, 78), Cream, 4);
-            Skin(layout, "TitlePlate", new Rect(34, 27, 389, 70), NineSlice(primary, 33f, 1.1f), Color.white);
+            Skin(layout, "TitlePlate", new Rect(34, 27, 400, 70), NineSlice(primary, 33f, 1.1f), Color.white);
             Glyph(layout, "Envelope", 91, 61, 63, CourierGlyph.Shape.Envelope);
-            Label(layout, "Title", new Rect(133, 26, 279, 69), "Kurir Robot", 46, true, TextAlignmentOptions.MidlineLeft);
+            Label(layout, "Title", new Rect(133, 34, 279, 54), "Kurir Robot", 42, true, TextAlignmentOptions.MidlineLeft);
             Picture(layout, "HeaderDivider", new Rect(452, 40, 4, 43), tint: Ink);
             Panel(layout, "LevelBadge", new Rect(481, 35, 190, 53), Honey, 4);
-            var badge = Label(layout, "Level", new Rect(493, 35, 166, 53), levelLabel, 29, true);
+            var badge = Label(layout, "Level", new Rect(499, 41, 154, 41), levelLabel, 28, true);
             var badgeWidth = badge.GetPreferredValues(levelLabel).x;
             if (badgeWidth > badge.rectTransform.rect.width)
                 badge.fontSize *= badge.rectTransform.rect.width / badgeWidth;
@@ -171,7 +171,7 @@ namespace KurirRobot
             impact = Picture(layout, "Impact", CenterOn(Vector2.zero, 89), impactArt);
             feedbackPanel = Panel(layout, "BoardFeedbackPanel", new Rect(Board.x - 13, 906,
                 size + 26, 47), Honey, 3);
-            feedback = Label(feedbackPanel, "BoardFeedback", new Rect(16, 0, size - 6, 47),
+            feedback = Label(feedbackPanel, "BoardFeedback", new Rect(24, 5, size - 22, 37),
                 "", FeedbackFontSize, true);
         }
 
@@ -179,7 +179,7 @@ namespace KurirRobot
         {
             var notice = Panel(layout, "PickupNotice", new Rect(155, 168, 528, 80), Cream, 4);
             Picture(notice, "ParcelIcon", new Rect(16, 13, 54, 54), package);
-            Label(notice, "Label", new Rect(84, 0, 420, 80), "Paket berhasil diambil!", 30, true,
+            Label(notice, "Label", new Rect(90, 10, 414, 60), "Paket berhasil diambil!", 30, true,
                 TextAlignmentOptions.MidlineLeft);
             pickupNotice = notice.gameObject.AddComponent<CanvasGroup>();
             pickupNotice.interactable = false;
@@ -228,7 +228,7 @@ namespace KurirRobot
             Picture(layout, "BoardDivider", new Rect(808, 140, 3, 773), tint: Ink);
             Picture(layout, "HeadingRule", new Rect(left, 156, 580, 3), tint: Ink);
             Panel(layout, "CommandsHeading", new Rect(924, 126, 378, 61), Honey, 4);
-            Label(layout, "CommandsTitle", new Rect(924, 125, 378, 62), "Susun perintah", 38, true);
+            Label(layout, "CommandsTitle", new Rect(944, 133, 338, 47), "Susun perintah", 36, true);
 
             for (var index = 0; index < paletteHits.Length; index++)
             {
@@ -246,7 +246,7 @@ namespace KurirRobot
 
             Panel(layout, "QueuePanel", new Rect(left, 405, 580, 263), Cream, 4);
             Panel(layout, "CountBadge", new Rect(983, 381, 260, 53), Honey, 4);
-            count = Label(layout, "CardCount", new Rect(983, 381, 260, 53), "", 32, true);
+            count = Label(layout, "CardCount", new Rect(1001, 387, 224, 41), "", 30, true);
             var threeRows = capacity > SlotColumns * 2;
             var topRow = threeRows ? 448f : 445f;
             var slotHeight = threeRows ? 60f : SlotHeight;
@@ -313,14 +313,14 @@ namespace KurirRobot
 
             objectiveBesideControls = beside;
             layout.anchoredPosition = beside ? new Vector2((1440 - ObjectiveRight) / 2, 0) : Vector2.zero;
-            Place(objectivePanel, beside ? new Rect(1424, 208, 252, 214) : new Rect(CommandsLeft, 190, 580, 88));
-            Place(objectiveTitle.rectTransform, beside ? new Rect(18, 12, 216, 33) : new Rect(15, 6, 550, 25));
-            Place(objectiveBody.rectTransform, beside ? new Rect(18, 53, 216, 145) : new Rect(15, 32, 550, 50));
+            Place(objectivePanel, beside ? new Rect(1424, 208, 252, 230) : new Rect(CommandsLeft, 194, 580, 91));
+            Place(objectiveTitle.rectTransform, beside ? new Rect(22, 16, 208, 33) : new Rect(22, 9, 536, 25));
+            Place(objectiveBody.rectTransform, beside ? new Rect(22, 60, 208, 151) : new Rect(22, 37, 536, 46));
             objectiveTitle.fontSize = beside ? 23 : 21;
-            objectiveBody.fontSize = beside ? 26 : 21;
+            objectiveBody.fontSize = beside ? 24 : 20;
 
-            var cardTop = beside ? 208f : 283f;
-            var cardHeight = beside ? PaletteHeight : 89f;
+            var cardTop = beside ? 208f : 296f;
+            var cardHeight = beside ? PaletteHeight : 80f;
             var glyphSize = beside ? 78f : 61f;
             for (var index = 0; index < paletteHits.Length; index++)
             {
@@ -371,8 +371,8 @@ namespace KurirRobot
             var stamp = Picture(resultContent, "DeliveredStamp", stampBox, deliveredStamp);
             stamp.rectTransform.pivot = new Vector2(0.5f, 0.5f);
             stamp.rectTransform.anchoredPosition = new Vector2(stampBox.center.x, -stampBox.center.y);
-            Label(resultContent, "ResultTitle", new Rect(453, 417, 534, 60),
-                "Paket sampai di tujuan!", 38, true);
+            Label(resultContent, "ResultTitle", new Rect(468, 417, 504, 60),
+                "Paket sampai di tujuan!", 36, true);
             var compare = game.ShortestRoute.HasValue;
             resultStats = Label(resultContent, "ResultStats", new Rect(455, compare ? 477 : 490, 530, 48), "", 26);
             if (compare)
@@ -562,14 +562,22 @@ namespace KurirRobot
             });
             if (title != null)
             {
-                var label = Label(face.rectTransform, "Label", new Rect(0, 0, rect.width, rect.height),
+                const float padding = 24f;
+                const float labelAllowance = 6f;
+                var label = Label(face.rectTransform, "Label", new Rect(),
                     title, size, true, TextAlignmentOptions.MidlineLeft);
-                var textWidth = label.GetPreferredValues(title).x;
                 var hasIcon = icon.HasValue || artIcon != null;
-                var gap = hasIcon ? 12f : 0f;
-                var groupWidth = textWidth + (hasIcon ? iconSize : 0f) + gap;
+                var iconWidth = hasIcon ? iconSize + 16f : 0f;
+                var textWidth = label.GetPreferredValues(title, Mathf.Infinity, Mathf.Infinity).x;
+                var availableWidth = rect.width - padding * 2 - iconWidth - labelAllowance;
+                if (textWidth > availableWidth)
+                {
+                    label.fontSize *= availableWidth / textWidth;
+                    textWidth = availableWidth;
+                }
+                var groupWidth = textWidth + iconWidth;
                 var left = (rect.width - groupWidth) / 2;
-                Place(label.rectTransform, new Rect(left + groupWidth - textWidth, 0, textWidth + 8f, rect.height));
+                Place(label.rectTransform, new Rect(left + iconWidth, 8, textWidth + labelAllowance, rect.height - 16));
                 if (icon.HasValue)
                     Glyph(face.rectTransform, "Icon", left + iconSize / 2, rect.height / 2, iconSize, icon.Value);
                 else if (artIcon != null)

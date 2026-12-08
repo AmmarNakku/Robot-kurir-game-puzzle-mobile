@@ -15,6 +15,7 @@ namespace KurirRobot
         [SerializeField] private TMP_FontAsset font;
         [SerializeField] private Sprite backdrop;
         [SerializeField] private Sprite logo;
+        [SerializeField] private Sprite chatGptLogo;
         [SerializeField] private Sprite primary;
         [SerializeField] private Sprite secondary;
         [SerializeField] private Sprite panel;
@@ -34,16 +35,19 @@ namespace KurirRobot
         private static readonly Color32 MutedArt = new Color32(218, 211, 192, 255);
         private static readonly Vector2 ReferenceSize = new Vector2(1440, 810);
         private readonly List<Sprite> generatedSprites = new List<Sprite>();
-        private readonly Button[] mainActions = new Button[3];
+        private readonly Button[] mainActions = new Button[4];
         private CourierAudio sound;
         private RectTransform layout;
         private RectTransform settings;
+        private RectTransform credits;
         private RectTransform resetConfirmation;
         private Button openReset;
         private Button cancelReset;
         private Button[] stageActions;
         private Button openSettings;
         private Button closeSettings;
+        private Button openCredits;
+        private Button closeCredits;
         private Slider music;
         private Slider effects;
         private bool navigating;
@@ -77,6 +81,8 @@ namespace KurirRobot
 
             if (settings != null && settings.gameObject.activeSelf)
                 ShowSettings(false);
+            else if (credits != null && credits.gameObject.activeSelf)
+                ShowCredits(false);
             else if (resetConfirmation != null && resetConfirmation.gameObject.activeSelf)
                 ShowResetConfirmation(false);
             else if (stageSelection)
@@ -93,14 +99,42 @@ namespace KurirRobot
                 () => ShowSettings(true), 46, settingsIcon);
             mainActions[2] = Button(layout, "Keluar", new Rect(63, 640, 466, 123), "Keluar", secondarySkin,
                 Exit, 46, exitIcon);
+            mainActions[3] = openCredits = Button(layout, "BukaKredit", new Rect(1327, 707, 82, 72), "©", secondarySkin,
+                () => ShowCredits(true), 40);
             BuildSettings();
+            BuildCredits();
+        }
+
+        private void BuildCredits()
+        {
+            credits = Modal("KreditOverlay", out var content);
+            Skin(content, "Panel", new Rect(426, 180, 588, 450), panelSkin, Color.white);
+            Label(content, "Judul", new Rect(462, 208, 516, 66), "Kredit", 50);
+            Label(content, "Pengembang", new Rect(462, 292, 516, 42), "Pengembang", 25);
+            var author = Label(content, "Nama", new Rect(468, 335, 504, 48), "Ammar Mohamad Qatar", 36);
+            FitLabelWidth(author);
+            Image(content, "LogoChatGPT", new Rect(684, 408, 72, 72), chatGptLogo, Color.white);
+            Label(content, "Atribusi", new Rect(462, 486, 516, 37), "Dibantu ChatGPT dari OpenAI", 25);
+            closeCredits = Button(content, "TutupKredit", new Rect(570, 546, 300, 59), "Kembali", primarySkin,
+                () => ShowCredits(false), 30);
+            credits.gameObject.SetActive(false);
+        }
+
+        private void ShowCredits(bool visible)
+        {
+            foreach (var action in mainActions)
+                action.interactable = !visible;
+            credits.gameObject.SetActive(visible);
+            var events = EventSystem.current;
+            if (events != null)
+                events.SetSelectedGameObject(visible ? closeCredits.gameObject : openCredits.gameObject);
         }
 
         private void BuildStageSelection()
         {
-            Button(layout, "Kembali", new Rect(36, 35, 230, 71), "Kembali", secondarySkin,
+            Button(layout, "Kembali", new Rect(36, 35, 246, 71), "Kembali", secondarySkin,
                 () => Navigate(CourierFlow.Main), 31, glyph: CourierGlyph.Shape.Arrow);
-            openReset = Button(layout, "ResetProgres", new Rect(1104, 35, 300, 71), "Reset Progres", secondarySkin,
+            openReset = Button(layout, "ResetProgres", new Rect(1078, 35, 326, 71), "Reset Progres", secondarySkin,
                 () => ShowResetConfirmation(true), 28, glyph: CourierGlyph.Shape.Reset);
             Label(layout, "Heading", new Rect(286, 23, 868, 105), "Pilih Tahap", 79);
             Image(layout, "Underline", new Rect(493, 131, 454, 6), null, Accent);
@@ -160,7 +194,7 @@ namespace KurirRobot
             resetConfirmation = Modal("ResetProgresOverlay", out var content);
             Skin(content, "Panel", new Rect(420, 232, 600, 346), panelSkin, Color.white);
             Label(content, "Title", new Rect(450, 254, 540, 70), "Reset progres?", 44);
-            Label(content, "Message", new Rect(446, 333, 548, 90),
+            Label(content, "Message", new Rect(470, 333, 500, 90),
                 "Uji Coba dan Final akan terkunci lagi.\nTutorial bisa dimainkan dari awal.", 26);
             cancelReset = Button(content, "Batal", new Rect(457, 457, 249, 74), "Batal", primarySkin,
                 () => ShowResetConfirmation(false), 32);
@@ -251,9 +285,10 @@ namespace KurirRobot
         private void Status(RectTransform parent, Rect rect, string title, Sprite icon)
         {
             var surface = Skin(parent, "Terkunci", rect, secondarySkin, Color.white).rectTransform;
-            Image(surface, "Icon", new Rect(22, 17, 49, 49), icon, Color.white);
-            Label(surface, "Label", new Rect(82, 0, rect.width - 102, rect.height), title, 25.5f,
+            Image(surface, "Icon", new Rect(28, 20, 44, 44), icon, Color.white);
+            var label = Label(surface, "Label", new Rect(88, 8, rect.width - 116, rect.height - 16), title, 25.5f,
                 TextAlignmentOptions.MidlineLeft);
+            FitLabelWidth(label);
         }
 
         private Button Button(RectTransform parent, string name, Rect rect, string title, Sprite skin,
@@ -269,11 +304,14 @@ namespace KurirRobot
             colors.pressedColor = new Color32(170, 207, 202, 255);
             button.colors = colors;
             var withIcon = icon != null || glyph.HasValue;
-            var iconSize = rect.height * 0.54f;
-            var left = withIcon ? iconSize + 38 : 12;
-            Label(face.rectTransform, "Label", new Rect(left, 0, rect.width - left - 12, rect.height), title, size,
+            const float padding = 24f;
+            const float iconGap = 16f;
+            var iconSize = rect.height * 0.47f;
+            var left = withIcon ? padding + iconSize + iconGap : padding;
+            var label = Label(face.rectTransform, "Label", new Rect(left, 8, rect.width - left - padding, rect.height - 16), title, size,
                 withIcon ? TextAlignmentOptions.MidlineLeft : TextAlignmentOptions.Center);
-            var iconRect = new Rect(22, (rect.height - iconSize) / 2, iconSize, iconSize);
+            FitLabelWidth(label);
+            var iconRect = new Rect(padding, (rect.height - iconSize) / 2, iconSize, iconSize);
             if (icon != null)
                 Image(face.rectTransform, "Icon", iconRect, icon, Color.white);
             if (glyph.HasValue)
@@ -309,6 +347,14 @@ namespace KurirRobot
             label.color = Ink;
             label.raycastTarget = false;
             return label;
+        }
+
+        private static void FitLabelWidth(TMP_Text label)
+        {
+            var preferredWidth = label.GetPreferredValues(label.text).x;
+            var availableWidth = label.rectTransform.rect.width;
+            if (preferredWidth > availableWidth)
+                label.fontSize *= availableWidth / preferredWidth;
         }
 
         private Sprite Sliced(Sprite source, float border)
