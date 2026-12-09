@@ -9,7 +9,7 @@ using UnityEngine.UI;
 namespace KurirRobot
 {
     [RequireComponent(typeof(Canvas))]
-    public sealed class CourierMenu : MonoBehaviour
+    public sealed partial class CourierMenu : MonoBehaviour
     {
         [SerializeField] private bool stageSelection;
         [SerializeField] private TMP_FontAsset font;
@@ -35,7 +35,7 @@ namespace KurirRobot
         private static readonly Color32 MutedArt = new Color32(218, 211, 192, 255);
         private static readonly Vector2 ReferenceSize = new Vector2(1440, 810);
         private readonly List<Sprite> generatedSprites = new List<Sprite>();
-        private readonly Button[] mainActions = new Button[4];
+        private readonly Button[] mainActions = new Button[5];
         private CourierAudio sound;
         private RectTransform layout;
         private RectTransform settings;
@@ -67,7 +67,9 @@ namespace KurirRobot
             paper.rectTransform.anchorMax = Vector2.one;
             paper.rectTransform.offsetMin = paper.rectTransform.offsetMax = Vector2.zero;
             layout = Centered(canvas, "MenuLayout");
-            if (stageSelection)
+            if (gameObject.scene.name == CourierFlow.Story)
+                ShowStoryPage(CourierFlow.TakeStoryPage());
+            else if (stageSelection)
                 BuildStageSelection();
             else
                 BuildMain();
@@ -85,6 +87,8 @@ namespace KurirRobot
                 ShowCredits(false);
             else if (resetConfirmation != null && resetConfirmation.gameObject.activeSelf)
                 ShowResetConfirmation(false);
+            else if (storyContent != null)
+                BackFromStory();
             else if (stageSelection)
                 Navigate(CourierFlow.Main);
         }
@@ -92,17 +96,28 @@ namespace KurirRobot
         private void BuildMain()
         {
             Image(layout, "Backdrop", new Rect(Vector2.zero, ReferenceSize), backdrop, Color.white, preserve: false);
-            Image(layout, "Logo", new Rect(78, 36, 437, 283), logo, Color.white);
-            mainActions[0] = Button(layout, "PilihTahap", new Rect(63, 336, 466, 123), "Pilih Tahap", primarySkin,
-                () => Navigate(CourierFlow.Stages), 48, stageIcon);
-            mainActions[1] = openSettings = Button(layout, "Pengaturan", new Rect(63, 488, 466, 123), "Pengaturan", secondarySkin,
+            Image(layout, "Logo", new Rect(78, 32, 437, 247), logo, Color.white);
+            mainActions[0] = Button(layout, "Mulai", new Rect(63, 310, 466, 94), "Mulai", primarySkin,
+                () => NavigateStory(CourierFlow.StoryPage.Prologue), 46, glyph: CourierGlyph.Shape.Play);
+            mainActions[1] = Button(layout, "Tutorial", new Rect(63, 428, 466, 94), "Tutorial", secondarySkin,
+                () => Navigate(CourierFlow.Stages), 42, stageIcon);
+            mainActions[2] = openSettings = Button(layout, "Pengaturan", new Rect(63, 546, 466, 94), "Pengaturan", secondarySkin,
                 () => ShowSettings(true), 46, settingsIcon);
-            mainActions[2] = Button(layout, "Keluar", new Rect(63, 640, 466, 123), "Keluar", secondarySkin,
+            mainActions[3] = Button(layout, "Keluar", new Rect(63, 664, 466, 94), "Keluar", secondarySkin,
                 Exit, 46, exitIcon);
-            mainActions[3] = openCredits = Button(layout, "BukaKredit", new Rect(1327, 707, 82, 72), "©", secondarySkin,
+            mainActions[4] = openCredits = Button(layout, "BukaKredit", new Rect(1327, 707, 82, 72), "©", secondarySkin,
                 () => ShowCredits(true), 40);
             BuildSettings();
             BuildCredits();
+        }
+
+        private void NavigateStory(CourierFlow.StoryPage page)
+        {
+            if (navigating || !CourierFlow.IsAvailable(CourierFlow.Story))
+                return;
+
+            navigating = true;
+            CourierFlow.OpenStory(page);
         }
 
         private void BuildCredits()
@@ -285,9 +300,11 @@ namespace KurirRobot
         private void Status(RectTransform parent, Rect rect, string title, Sprite icon)
         {
             var surface = Skin(parent, "Terkunci", rect, secondarySkin, Color.white).rectTransform;
-            Image(surface, "Icon", new Rect(28, 20, 44, 44), icon, Color.white);
-            var label = Label(surface, "Label", new Rect(88, 8, rect.width - 116, rect.height - 16), title, 25.5f,
-                TextAlignmentOptions.MidlineLeft);
+            if (icon != null)
+                Image(surface, "Icon", new Rect(28, 20, 44, 44), icon, Color.white);
+            var left = icon != null ? 88 : 28;
+            var label = Label(surface, "Label", new Rect(left, 8, rect.width - left - 28, rect.height - 16), title, 25.5f,
+                icon != null ? TextAlignmentOptions.MidlineLeft : TextAlignmentOptions.Center);
             FitLabelWidth(label);
         }
 

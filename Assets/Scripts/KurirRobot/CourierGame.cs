@@ -44,6 +44,7 @@ namespace KurirRobot
         private Vector2Int position;
         private Direction facing;
         private bool carrying;
+        private bool gateOpen;
         private bool paused;
         private bool hintVisible;
         private int activeIndex = -1;
@@ -55,6 +56,7 @@ namespace KurirRobot
 
         internal int CommandCapacity => Mathf.Clamp(commandCapacity, DefaultCapacity, MaxCapacity);
         internal int? ShortestRoute { get; private set; }
+        internal WorkshopLevel Workshop { get; private set; }
 
         private bool CanEdit => execution == null && !paused && phase is Phase.TutorialCard or Phase.Delivery;
 
@@ -69,6 +71,15 @@ namespace KurirRobot
         {
             view = GetComponent<CourierView>();
             sound = GetComponent<CourierAudio>();
+            if (gameObject.scene.name == CourierFlow.Workshop)
+            {
+                Workshop = WorkshopLevel.Get(CourierFlow.WorkshopLevelIndex);
+                start = Workshop.Start;
+                parcel = Workshop.Parcel;
+                goal = Workshop.Goal;
+                walls = Workshop.Walls;
+                commandCapacity = Workshop.Capacity;
+            }
             if (showShortestRoute)
                 ShortestRoute = FindShortestRoute();
             view.Build(this, walls, guided, allowHints, sound);
@@ -211,11 +222,13 @@ namespace KurirRobot
             attempts = hints = 0;
             paused = false;
             ResetBoard();
-            message = guided ? "" : DeliveryPrompt;
+            message = guided ? "" : RoutePrompt;
             Present();
         }
 
         private const string DeliveryPrompt = "Ambil paket, lalu antar ke bendera hijau.";
+        private string RoutePrompt => Workshop == null ? DeliveryPrompt
+            : "Injak sakelar kuning untuk membuka pintu servis.";
 
         private IEnumerator ExecuteRoute(int firstIndex, int endIndex)
         {
@@ -227,11 +240,13 @@ namespace KurirRobot
                 Present();
                 yield return Move(position, position, 0.14f);
 
-                if (!CanEnter(target))
+                if (!CanEnter(target, gateOpen))
                 {
                     errorIndex = index;
                     view.MarkImpact(target);
-                    FinishRun(IsOnBoard(target)
+                    FinishRun(Workshop != null && target == Workshop.Gate
+                        ? "Pintu masih terkunci. Lewati sakelar kuning dulu."
+                        : IsOnBoard(target)
                         ? $"Kartu ke-{index + 1} menabrak dinding. Ubah arahnya."
                         : $"Kartu ke-{index + 1} keluar papan. Ubah arahnya.");
                     yield break;
@@ -240,6 +255,11 @@ namespace KurirRobot
                 yield return Move(position, target, 0.29f);
                 position = target;
                 steps++;
+                if (Workshop != null && position == Workshop.Switch && !gateOpen)
+                {
+                    gateOpen = true;
+                    message = "Sakelar aktif. Pintu servis terbuka!";
+                }
                 var collected = !carrying && position == parcel;
                 if (collected)
                 {
@@ -295,13 +315,15 @@ namespace KurirRobot
             }
         }
 
-        private bool CanEnter(Vector2Int target) => IsOnBoard(target) && System.Array.IndexOf(walls, target) < 0;
+        private bool CanEnter(Vector2Int target, bool open) =>
+            IsOnBoard(target) && System.Array.IndexOf(walls, target) < 0 &&
+            (Workshop == null || open || target != Workshop.Gate);
 
         private int? FindShortestRoute()
         {
-            var initial = (Square: start, Carrying: false);
-            var visited = new HashSet<(Vector2Int Square, bool Carrying)> { initial };
-            var pending = new Queue<((Vector2Int Square, bool Carrying) State, int Steps)>();
+            var initial = (Square: start, Carrying: false, GateOpen: false);
+            var visited = new HashSet<(Vector2Int Square, bool Carrying, bool GateOpen)> { initial };
+            var pending = new Queue<((Vector2Int Square, bool Carrying, bool GateOpen) State, int Steps)>();
             pending.Enqueue((initial, 0));
             while (pending.Count > 0)
             {
@@ -312,8 +334,9 @@ namespace KurirRobot
                 foreach (var offset in Offsets)
                 {
                     var next = current.Square + offset;
-                    var state = (next, current.Carrying || next == parcel);
-                    if (CanEnter(next) && visited.Add(state))
+                    var state = (next, current.Carrying || next == parcel,
+                        current.GateOpen || (Workshop != null && next == Workshop.Switch));
+                    if (CanEnter(next, current.GateOpen) && visited.Add(state))
                         pending.Enqueue((state, steps + 1));
                 }
             }
@@ -343,7 +366,7 @@ namespace KurirRobot
         {
             position = start;
             facing = Direction.Down;
-            carrying = hintVisible = false;
+            carrying = hintVisible = gateOpen = false;
             activeIndex = errorIndex = -1;
             steps = 0;
             view.ClearImpact();
@@ -353,7 +376,7 @@ namespace KurirRobot
         private void AfterEdit()
         {
             if (phase == Phase.Delivery)
-                message = DeliveryPrompt;
+                message = RoutePrompt;
             hintVisible = false;
             errorIndex = -1;
             view.ClearImpact();
@@ -374,6 +397,7 @@ namespace KurirRobot
                 target = position + Offsets[(int)TutorialRoute[steps]];
             }
             view.SetTargets(parcel, goal, carrying, target);
+            view.SetWorkshopGate(gateOpen);
             view.SetCards(commands, activeIndex, errorIndex, nextCard, showCard ? steps : -1, CanEdit, guided);
             PresentObjective(showCard, showRun);
             view.SetFeedback(message, guided);

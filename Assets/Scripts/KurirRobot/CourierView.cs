@@ -63,6 +63,10 @@ namespace KurirRobot
         private Image robot;
         private Image pickup;
         private Image destination;
+        private Image switchPlate;
+        private TMP_Text switchLabel;
+        private RectTransform closedGate;
+        private RectTransform openGate;
         private Image impact;
         private Image targetFrame;
         private Image runFrame;
@@ -115,7 +119,7 @@ namespace KurirRobot
             layout.pivot = new Vector2(0.5f, 0.5f);
             layout.anchoredPosition = Vector2.zero;
             BuildHeader(game);
-            BuildBoard(walls);
+            BuildBoard(walls, game.Workshop);
             BuildPickupNotice();
             BuildCommands(game, guided || allowHints);
             if (guided)
@@ -136,8 +140,9 @@ namespace KurirRobot
             Label(layout, "Title", new Rect(133, 34, 279, 54), "Kurir Robot", 42, true, TextAlignmentOptions.MidlineLeft);
             Picture(layout, "HeaderDivider", new Rect(452, 40, 4, 43), tint: Ink);
             Panel(layout, "LevelBadge", new Rect(481, 35, 190, 53), Honey, 4);
-            var badge = Label(layout, "Level", new Rect(499, 41, 154, 41), levelLabel, 28, true);
-            var badgeWidth = badge.GetPreferredValues(levelLabel).x;
+            var badgeText = game.Workshop == null ? levelLabel : $"Bengkel {CourierFlow.WorkshopLevelIndex + 1}";
+            var badge = Label(layout, "Level", new Rect(499, 41, 154, 41), badgeText, 28, true);
+            var badgeWidth = badge.GetPreferredValues(badgeText).x;
             if (badgeWidth > badge.rectTransform.rect.width)
                 badge.fontSize *= badge.rectTransform.rect.width / badgeWidth;
             Picture(layout, "LevelDivider", new Rect(703, 40, 4, 43), tint: Ink);
@@ -147,7 +152,7 @@ namespace KurirRobot
                 null, CourierGlyph.Shape.Pause, game.TogglePause);
         }
 
-        private void BuildBoard(IReadOnlyList<Vector2Int> walls)
+        private void BuildBoard(IReadOnlyList<Vector2Int> walls, WorkshopLevel workshop)
         {
             var size = CourierGame.BoardSize * Cell;
             Panel(layout, "BoardOutline", new Rect(Board.x - 13, Board.y - 13, size + 26, size + 26), Cream, 5);
@@ -164,6 +169,9 @@ namespace KurirRobot
             foreach (var square in walls)
                 Picture(layout, $"Wall_{square.x}_{square.y}", CenterOn(square, Cell + 1f), wall, preserve: false);
 
+            if (workshop != null)
+                BuildWorkshopTiles(workshop);
+
             destination = Picture(layout, "Goal", CenterOn(Vector2.zero, Cell - 6), flag);
             targetFrame = Frame(layout, "TargetHint", CenterOn(Vector2.zero, Cell - 12), Focus);
             pickup = Picture(layout, "Parcel", CenterOn(Vector2.zero, 107), package);
@@ -173,6 +181,35 @@ namespace KurirRobot
                 size + 26, 47), Honey, 3);
             feedback = Label(feedbackPanel, "BoardFeedback", new Rect(24, 5, size - 22, 37),
                 "", FeedbackFontSize, true);
+        }
+
+        private void BuildWorkshopTiles(WorkshopLevel workshop)
+        {
+            var plate = Panel(layout, "Sakelar", CenterOn(workshop.Switch, 116), Honey, 5);
+            switchPlate = plate.Find("Fill").GetComponent<Image>();
+            switchLabel = Label(plate, "Status", new Rect(8, 27, 100, 62), "Sakelar", 23, true);
+
+            var bounds = CenterOn(workshop.Gate, Cell - 6);
+            closedGate = Panel(layout, "PintuTertutup", bounds, new Color32(209, 89, 63, 255), 5);
+            Picture(closedGate, "PanelAtas", new Rect(11, 12, bounds.width - 22, 16), tint: Honey);
+            Picture(closedGate, "PanelBawah", new Rect(11, 113, bounds.width - 22, 16), tint: Honey);
+            var gateLabel = Label(closedGate, "Status", new Rect(6, 46, bounds.width - 12, 51), "Terkunci", 24, true);
+            gateLabel.color = Color.white;
+
+            openGate = Region(layout, "PintuTerbuka", bounds);
+            Picture(openGate, "RelKiri", new Rect(0, 5, 6, bounds.height - 10), tint: Teal);
+            Picture(openGate, "RelKanan", new Rect(bounds.width - 6, 5, 6, bounds.height - 10), tint: Teal);
+        }
+
+        internal void SetWorkshopGate(bool open)
+        {
+            if (closedGate == null)
+                return;
+
+            closedGate.gameObject.SetActive(!open);
+            openGate.gameObject.SetActive(open);
+            switchPlate.color = open ? Teal : Honey;
+            switchLabel.text = open ? "Aktif" : "Sakelar";
         }
 
         private void BuildPickupNotice()
@@ -352,8 +389,12 @@ namespace KurirRobot
                 primary, "Lanjutkan", CourierGlyph.Shape.Play, game.TogglePause, 39, 44);
             Action(pauseContent, "UlangiTahap", new Rect(500, 377, 440, 77),
                 secondary, "Ulangi Tahap", CourierGlyph.Shape.Reset, game.Restart, 36, 44);
-            Action(pauseContent, "MenuUtama", new Rect(500, 468, 440, 77),
-                secondary, "Menu Utama", null, () => CourierFlow.Open(CourierFlow.Main), 36, 44, homeIcon);
+            if (game.Workshop == null)
+                Action(pauseContent, "MenuUtama", new Rect(500, 468, 440, 77),
+                    secondary, "Menu Utama", null, () => CourierFlow.Open(CourierFlow.Main), 36, 44, homeIcon);
+            else
+                Action(pauseContent, "PilihCerita", new Rect(500, 468, 440, 77),
+                    secondary, "Pilih Cerita", null, () => CourierFlow.OpenStory(CourierFlow.StoryPage.Chapters), 36, 44, homeIcon);
             Picture(pauseContent, "Divider", new Rect(500, 571, 440, 3), tint: Ink);
             Label(pauseContent, "MusicLabel", new Rect(503, 598, 163, 40), "Musik", 28, true,
                 TextAlignmentOptions.MidlineLeft);
@@ -372,14 +413,21 @@ namespace KurirRobot
             stamp.rectTransform.pivot = new Vector2(0.5f, 0.5f);
             stamp.rectTransform.anchoredPosition = new Vector2(stampBox.center.x, -stampBox.center.y);
             Label(resultContent, "ResultTitle", new Rect(468, 417, 504, 60),
-                "Paket sampai di tujuan!", 36, true);
+                game.Workshop?.Title ?? "Paket sampai di tujuan!", 36, true);
             var compare = game.ShortestRoute.HasValue;
             resultStats = Label(resultContent, "ResultStats", new Rect(455, compare ? 477 : 490, 530, 48), "", 26);
             if (compare)
                 resultComparison = Label(resultContent, "RuteTerpendek", new Rect(455, 525, 530, 35), "", 23, true);
-            Action(resultContent, "PilihTahap", new Rect(451, 571, 259, 79),
-                primary, "Pilih Tahap", null, () => CourierFlow.Open(CourierFlow.Stages), 31).interactable =
-                CourierFlow.IsAvailable(CourierFlow.Stages);
+            if (game.Workshop == null)
+                Action(resultContent, "PilihTahap", new Rect(451, 571, 259, 79),
+                    primary, "Pilih Tahap", null, () => CourierFlow.Open(CourierFlow.Stages), 31).interactable =
+                    CourierFlow.IsAvailable(CourierFlow.Stages);
+            else
+            {
+                var level = CourierFlow.WorkshopLevelIndex;
+                Action(resultContent, "LanjutBengkel", new Rect(451, 571, 259, 79),
+                    primary, "Lanjut", CourierGlyph.Shape.Play, () => CourierFlow.ContinueWorkshop(level), 31);
+            }
             Action(resultContent, "MainLagi", new Rect(730, 571, 259, 79),
                 secondary, "Main lagi", null, game.Restart, 31);
         }

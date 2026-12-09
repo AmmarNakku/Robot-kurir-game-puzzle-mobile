@@ -6,7 +6,7 @@ namespace KurirRobot
     [RequireComponent(typeof(CanvasRenderer))]
     internal sealed class CourierGlyph : MaskableGraphic
     {
-        internal enum Shape { Arrow, Play, Pause, Reset, Hint, Envelope }
+        internal enum Shape { Arrow, Play, Pause, Reset, Hint, Envelope, SpeechTail }
 
         private static readonly Color Ink = new Color32(25, 44, 64, 255);
         private static readonly Color Cream = new Color32(255, 245, 215, 255);
@@ -64,6 +64,10 @@ namespace KurirRobot
                     Line(mesh, Ink, new(0, -0.055f), new(0.4f, 0.22f), 0.058f);
                     Line(mesh, Ink, new(-0.39f, -0.23f), new(-0.19f, -0.002f), 0.042f);
                     Line(mesh, Ink, new(0.39f, -0.23f), new(0.19f, -0.002f), 0.042f);
+                    break;
+                case Shape.SpeechTail:
+                    Polygon(mesh, Ink, 0.02f, new(-0.49f, -0.49f), new(0.07f, 0.49f), new(0.44f, -0.49f));
+                    Polygon(mesh, color, 0.02f, new(-0.39f, -0.49f), new(0.06f, 0.34f), new(0.35f, -0.49f));
                     break;
             }
         }
