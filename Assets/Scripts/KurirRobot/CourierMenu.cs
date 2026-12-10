@@ -69,6 +69,12 @@ namespace KurirRobot
             layout = Centered(canvas, "MenuLayout");
             if (gameObject.scene.name == CourierFlow.Story)
                 ShowStoryPage(CourierFlow.TakeStoryPage());
+            else if (gameObject.scene.name == CourierFlow.WorkshopLevels)
+                ShowChapterLevels(CourierFlow.Chapter.Workshop);
+            else if (gameObject.scene.name == CourierFlow.MarketLevels)
+                ShowChapterLevels(CourierFlow.Chapter.Market);
+            else if (gameObject.scene.name == CourierFlow.GardenLevels)
+                ShowChapterLevels(CourierFlow.Chapter.Garden);
             else if (stageSelection)
                 BuildStageSelection();
             else
@@ -204,20 +210,32 @@ namespace KurirRobot
             settings.gameObject.SetActive(false);
         }
 
-        private void BuildResetConfirmation()
+        private void BuildResetConfirmation(CourierFlow.Chapter? chapter = null)
         {
-            resetConfirmation = Modal("ResetProgresOverlay", out var content);
+            resetConfirmation = Modal(chapter.HasValue ? "ResetCeritaOverlay" : "ResetProgresOverlay", out var content);
             Skin(content, "Panel", new Rect(420, 232, 600, 346), panelSkin, Color.white);
-            Label(content, "Title", new Rect(450, 254, 540, 70), "Reset progres?", 44);
+            var title = Label(content, "Title", new Rect(450, 254, 540, 70),
+                chapter.HasValue ? $"Ulangi cerita {CourierFlow.ChapterTitle(chapter.Value)}?" : "Reset progres?", 44);
+            FitLabelWidth(title);
             Label(content, "Message", new Rect(470, 333, 500, 90),
-                "Uji Coba dan Final akan terkunci lagi.\nTutorial bisa dimainkan dari awal.", 26);
+                chapter.HasValue ? $"Progres bab ini kembali ke awal.\nLevel 2–{CourierFlow.LevelCount(chapter.Value)} akan terkunci."
+                    : "Uji Coba dan Final akan terkunci lagi.\nTutorial bisa dimainkan dari awal.", 26);
             cancelReset = Button(content, "Batal", new Rect(457, 457, 249, 74), "Batal", primarySkin,
                 () => ShowResetConfirmation(false), 32);
             Button(content, "KonfirmasiReset", new Rect(734, 457, 249, 74), "Ya, Reset", secondarySkin,
                 () =>
                 {
-                    CourierFlow.ResetProgress();
-                    Navigate(CourierFlow.Stages);
+                    if (chapter.HasValue)
+                    {
+                        CourierFlow.ResetChapterProgress(chapter.Value);
+                        ShowResetConfirmation(false);
+                        ShowChapterLevels(chapter.Value);
+                    }
+                    else
+                    {
+                        CourierFlow.ResetProgress();
+                        Navigate(CourierFlow.Stages);
+                    }
                 }, 32);
             resetConfirmation.gameObject.SetActive(false);
         }
@@ -312,14 +330,6 @@ namespace KurirRobot
             UnityEngine.Events.UnityAction action, float size, Sprite icon = null, CourierGlyph.Shape? glyph = null)
         {
             var face = Skin(parent, name, rect, skin, Color.white);
-            face.raycastTarget = true;
-            var button = face.gameObject.AddComponent<Button>();
-            button.targetGraphic = face;
-            var colors = button.colors;
-            colors.highlightedColor = new Color32(231, 250, 240, 255);
-            colors.selectedColor = new Color32(231, 250, 240, 255);
-            colors.pressedColor = new Color32(170, 207, 202, 255);
-            button.colors = colors;
             var withIcon = icon != null || glyph.HasValue;
             const float padding = 24f;
             const float iconGap = 16f;
@@ -342,6 +352,19 @@ namespace KurirRobot
                 if (glyph == CourierGlyph.Shape.Arrow)
                     graphic.Face(Direction.Left);
             }
+            return BindButton(face, action);
+        }
+
+        private Button BindButton(Image face, UnityEngine.Events.UnityAction action)
+        {
+            face.raycastTarget = true;
+            var button = face.gameObject.AddComponent<Button>();
+            button.targetGraphic = face;
+            var colors = button.colors;
+            colors.highlightedColor = new Color32(231, 250, 240, 255);
+            colors.selectedColor = new Color32(231, 250, 240, 255);
+            colors.pressedColor = new Color32(170, 207, 202, 255);
+            button.colors = colors;
             button.onClick.AddListener(() =>
             {
                 sound?.Play(CourierAudio.Effect.Click);

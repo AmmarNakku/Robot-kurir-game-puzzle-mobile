@@ -6,7 +6,10 @@ namespace KurirRobot
     [RequireComponent(typeof(CanvasRenderer))]
     internal sealed class CourierGlyph : MaskableGraphic
     {
-        internal enum Shape { Arrow, Play, Pause, Reset, Hint, Envelope, SpeechTail }
+        internal enum Shape
+        {
+            Arrow, Play, Pause, Reset, Hint, Envelope, SpeechTail, Apple, Bread, Check, RaisedStones, SeedTray, GardenBench
+        }
 
         private static readonly Color Ink = new Color32(25, 44, 64, 255);
         private static readonly Color Cream = new Color32(255, 245, 215, 255);
@@ -69,7 +72,92 @@ namespace KurirRobot
                     Polygon(mesh, Ink, 0.02f, new(-0.49f, -0.49f), new(0.07f, 0.49f), new(0.44f, -0.49f));
                     Polygon(mesh, color, 0.02f, new(-0.39f, -0.49f), new(0.06f, 0.34f), new(0.35f, -0.49f));
                     break;
+                case Shape.Apple:
+                    Apple(mesh);
+                    break;
+                case Shape.Bread:
+                    Bread(mesh);
+                    break;
+                case Shape.Check:
+                    Line(mesh, color, new(-0.31f, 0f), new(-0.09f, -0.23f), 0.14f);
+                    Line(mesh, color, new(-0.09f, -0.23f), new(0.34f, 0.25f), 0.14f);
+                    break;
+                case Shape.RaisedStones:
+                    RaisedStones(mesh);
+                    break;
+                case Shape.SeedTray:
+                    SeedTray(mesh);
+                    break;
+                case Shape.GardenBench:
+                    GardenBench(mesh);
+                    break;
             }
+        }
+
+        private void RaisedStones(VertexHelper mesh)
+        {
+            Polygon(mesh, Ink, 0.07f, new(-0.49f, -0.23f), new(-0.4f, 0.08f), new(-0.18f, 0.13f),
+                new(-0.09f, 0.35f), new(0.23f, 0.35f), new(0.34f, 0.15f), new(0.47f, 0.07f), new(0.49f, -0.23f));
+            Polygon(mesh, new Color32(125, 123, 117, 255), 0.045f, new(-0.39f, -0.15f), new(-0.32f, 0.0f),
+                new(-0.12f, 0.04f), new(-0.03f, 0.26f), new(0.19f, 0.26f), new(0.27f, 0.08f), new(0.4f, 0.02f),
+                new(0.4f, -0.15f));
+            Line(mesh, Cream, new(-0.045f, 0.16f), new(0.16f, 0.19f), 0.058f);
+            Line(mesh, Ink, new(-0.17f, 0.04f), new(-0.21f, -0.19f), 0.055f);
+            Line(mesh, Ink, new(0.29f, 0.07f), new(0.21f, -0.19f), 0.055f);
+            Line(mesh, Ink, new(-0.45f, -0.34f), new(0.45f, -0.34f), 0.07f);
+        }
+
+        private void SeedTray(VertexHelper mesh)
+        {
+            var leaf = new Color32(97, 164, 76, 255);
+            Line(mesh, Ink, new(-0.19f, 0.02f), new(-0.22f, 0.39f), 0.07f);
+            Line(mesh, Ink, new(0.17f, 0.02f), new(0.22f, 0.41f), 0.07f);
+            Polygon(mesh, Ink, 0.12f, new(-0.43f, 0.38f), new(-0.21f, 0.4f), new(-0.13f, 0.21f), new(-0.34f, 0.22f));
+            Polygon(mesh, leaf, 0.07f, new(-0.36f, 0.34f), new(-0.23f, 0.34f), new(-0.21f, 0.26f), new(-0.32f, 0.27f));
+            Polygon(mesh, Ink, 0.1f, new(0.15f, 0.21f), new(0.23f, 0.43f), new(0.43f, 0.4f), new(0.32f, 0.24f));
+            Polygon(mesh, leaf, 0.08f, new(0.23f, 0.27f), new(0.26f, 0.37f), new(0.36f, 0.37f), new(0.31f, 0.29f));
+            Polygon(mesh, Ink, 0.07f, new(-0.49f, 0.11f), new(0.49f, 0.11f), new(0.38f, -0.36f), new(-0.38f, -0.36f));
+            Polygon(mesh, new Color32(195, 107, 71, 255), 0.05f,
+                new(-0.39f, 0.025f), new(0.39f, 0.025f), new(0.31f, -0.27f), new(-0.31f, -0.27f));
+            Line(mesh, Cream, new(-0.29f, -0.08f), new(0.29f, -0.08f), 0.055f);
+        }
+
+        private void GardenBench(VertexHelper mesh)
+        {
+            Box(mesh, Ink, -0.37f, -0.37f, -0.19f, 0.08f, 0.035f);
+            Box(mesh, Ink, 0.19f, -0.37f, 0.37f, 0.08f, 0.035f);
+            Box(mesh, Ink, -0.49f, -0.09f, 0.49f, 0.18f, 0.06f);
+            Box(mesh, new Color32(219, 151, 87, 255), -0.41f, -0.02f, 0.41f, 0.11f, 0.028f);
+            Polygon(mesh, Ink, 0.06f, new(-0.33f, 0.16f), new(-0.41f, 0.39f), new(-0.03f, 0.39f), new(-0.11f, 0.16f));
+            Polygon(mesh, new Color32(195, 107, 71, 255), 0.03f,
+                new(-0.29f, 0.21f), new(-0.33f, 0.34f), new(-0.11f, 0.34f), new(-0.15f, 0.21f));
+            Polygon(mesh, Ink, 0.06f, new(0.11f, 0.16f), new(0.03f, 0.39f), new(0.41f, 0.39f), new(0.33f, 0.16f));
+            Polygon(mesh, new Color32(195, 107, 71, 255), 0.03f,
+                new(0.15f, 0.21f), new(0.11f, 0.34f), new(0.33f, 0.34f), new(0.29f, 0.21f));
+        }
+
+        private void Apple(VertexHelper mesh)
+        {
+            Line(mesh, Ink, new(0f, 0.13f), new(0.04f, 0.45f), 0.1f);
+            Polygon(mesh, Ink, 0.12f, new(0.02f, 0.28f), new(0.2f, 0.49f), new(0.39f, 0.48f), new(0.26f, 0.28f));
+            Polygon(mesh, new Color32(101, 170, 76, 255), 0.06f,
+                new(0.12f, 0.31f), new(0.23f, 0.43f), new(0.33f, 0.44f), new(0.24f, 0.33f));
+            Polygon(mesh, Ink, 0.13f, new(-0.48f, -0.01f), new(-0.29f, 0.28f), new(0f, 0.18f),
+                new(0.29f, 0.28f), new(0.48f, -0.01f), new(0.3f, -0.46f), new(0f, -0.4f), new(-0.3f, -0.46f));
+            Polygon(mesh, new Color32(226, 83, 68, 255), 0.13f, new(-0.39f, -0.01f), new(-0.25f, 0.19f),
+                new(0f, 0.1f), new(0.25f, 0.19f), new(0.39f, -0.01f), new(0.25f, -0.37f),
+                new(0f, -0.32f), new(-0.25f, -0.37f));
+        }
+
+        private void Bread(VertexHelper mesh)
+        {
+            Polygon(mesh, Ink, 0.19f, new(-0.49f, -0.31f), new(-0.49f, 0.11f), new(-0.24f, 0.35f),
+                new(0.28f, 0.35f), new(0.49f, 0.08f), new(0.49f, -0.31f));
+            Polygon(mesh, new Color32(219, 152, 73, 255), 0.15f, new(-0.4f, -0.24f), new(-0.4f, 0.07f),
+                new(-0.21f, 0.26f), new(0.24f, 0.26f), new(0.4f, 0.05f), new(0.4f, -0.24f));
+            Line(mesh, Cream, new(-0.23f, 0.1f), new(-0.11f, -0.08f), 0.075f);
+            Line(mesh, Cream, new(0.0f, 0.1f), new(0.12f, -0.08f), 0.075f);
+            Line(mesh, Cream, new(0.22f, 0.1f), new(0.34f, -0.08f), 0.075f);
         }
 
         private void Bulb(VertexHelper mesh)

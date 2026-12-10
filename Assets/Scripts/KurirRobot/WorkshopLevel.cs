@@ -9,7 +9,14 @@ namespace KurirRobot
         {
             new("Sakelar Darurat", 8, "R..#.", ".PSG.", "...#.", "...#.", "...#F"),
             new("Putar Balik", 9, "R.#..", ".P#.F", "..G..", ".S#..", "..#.."),
-            new("Suku Cadang Terakhir", 12, "R.G.F", ".##..", "S.#..", "..#..", "P.#..")
+            new("Suku Cadang Terakhir", 12, "R.G.F", ".##..", "S.#..", "..#..", "P.#.."),
+            new("Jalan Buntu", 9, ".S..R", ".P...", "###G#", ".#F.#", "...#."),
+            new("Sakelar Dulu", 10, ".S...", "R....", "#..P#", "##G##", ".F..."),
+            new("Lorong Samping", 9, "..#.R", "S.P..", "#G###", "#...#", ".F..."),
+            new("Jalur Memutar", 11, "#P...", "S.##R", "#G###", ".....", "..F#."),
+            new("Kartu Terbatas", 9, ".....", "S#...", "..PR.", "##G##", "..F.."),
+            new("Paket di Sudut", 12, "P.R#.", "...G.", "...#F", "S..#.", "...#."),
+            new("Pengiriman Terakhir", 12, "P.#.R", "....S", "##G##", ".....", "..F#.")
         };
 
         internal static int Count => Levels.Length;

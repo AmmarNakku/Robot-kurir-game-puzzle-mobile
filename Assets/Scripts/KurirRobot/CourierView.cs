@@ -7,7 +7,7 @@ using UnityEngine.UI;
 namespace KurirRobot
 {
     [RequireComponent(typeof(Canvas))]
-    public sealed class CourierView : MonoBehaviour
+    public sealed partial class CourierView : MonoBehaviour
     {
         [Header("Arena")]
         [SerializeField] private string levelLabel = "01  Tutorial";
@@ -119,7 +119,11 @@ namespace KurirRobot
             layout.pivot = new Vector2(0.5f, 0.5f);
             layout.anchoredPosition = Vector2.zero;
             BuildHeader(game);
-            BuildBoard(walls, game.Workshop);
+            BuildBoard(walls, game);
+            if (game.Market != null)
+                BuildMarketList(game.Market);
+            else if (game.Garden != null)
+                BuildGardenBrief();
             BuildPickupNotice();
             BuildCommands(game, guided || allowHints);
             if (guided)
@@ -140,19 +144,24 @@ namespace KurirRobot
             Label(layout, "Title", new Rect(133, 34, 279, 54), "Kurir Robot", 42, true, TextAlignmentOptions.MidlineLeft);
             Picture(layout, "HeaderDivider", new Rect(452, 40, 4, 43), tint: Ink);
             Panel(layout, "LevelBadge", new Rect(481, 35, 190, 53), Honey, 4);
-            var badgeText = game.Workshop == null ? levelLabel : $"Bengkel {CourierFlow.WorkshopLevelIndex + 1}";
+            var chapter = game.StoryChapter;
+            var badgeText = chapter.HasValue
+                ? $"{CourierFlow.ChapterTitle(chapter.Value)} {CourierFlow.StoryLevelIndex + 1}" : levelLabel;
             var badge = Label(layout, "Level", new Rect(499, 41, 154, 41), badgeText, 28, true);
             var badgeWidth = badge.GetPreferredValues(badgeText).x;
             if (badgeWidth > badge.rectTransform.rect.width)
                 badge.fontSize *= badge.rectTransform.rect.width / badgeWidth;
             Picture(layout, "LevelDivider", new Rect(703, 40, 4, 43), tint: Ink);
-            Picture(layout, "MissionIcon", new Rect(737, 35, 54, 54), package);
+            if (game.Garden != null)
+                Glyph(layout, "MissionIcon", 764, 62, 62, CourierGlyph.Shape.SeedTray);
+            else
+                Picture(layout, "MissionIcon", new Rect(737, 35, 54, 54), package);
             mission = Label(layout, "Mission", new Rect(803, 28, 483, 66), "", 40, true, TextAlignmentOptions.MidlineLeft);
             pauseButton = Action(layout, "Jeda", new Rect(1327, 32, 65, 58), primary,
                 null, CourierGlyph.Shape.Pause, game.TogglePause);
         }
 
-        private void BuildBoard(IReadOnlyList<Vector2Int> walls, WorkshopLevel workshop)
+        private void BuildBoard(IReadOnlyList<Vector2Int> walls, CourierGame game)
         {
             var size = CourierGame.BoardSize * Cell;
             Panel(layout, "BoardOutline", new Rect(Board.x - 13, Board.y - 13, size + 26, size + 26), Cream, 5);
@@ -167,15 +176,31 @@ namespace KurirRobot
             }
 
             foreach (var square in walls)
-                Picture(layout, $"Wall_{square.x}_{square.y}", CenterOn(square, Cell + 1f), wall, preserve: false);
+            {
+                if (game.Market != null)
+                    BuildMarketCrate(square);
+                else if (game.Garden != null)
+                    BuildGardenFence(square);
+                else
+                    Picture(layout, $"Wall_{square.x}_{square.y}", CenterOn(square, Cell + 1f), wall, preserve: false);
+            }
 
-            if (workshop != null)
-                BuildWorkshopTiles(workshop);
+            if (game.Workshop != null)
+                BuildWorkshopTiles(game.Workshop);
 
-            destination = Picture(layout, "Goal", CenterOn(Vector2.zero, Cell - 6), flag);
-            targetFrame = Frame(layout, "TargetHint", CenterOn(Vector2.zero, Cell - 12), Focus);
-            pickup = Picture(layout, "Parcel", CenterOn(Vector2.zero, 107), package);
+            if (game.Market != null)
+                BuildMarketTiles(game.Market);
+            else if (game.Garden != null)
+                BuildGardenTiles(game.Garden);
+            else
+            {
+                destination = Picture(layout, "Goal", CenterOn(Vector2.zero, Cell - 6), flag);
+                targetFrame = Frame(layout, "TargetHint", CenterOn(Vector2.zero, Cell - 12), Focus);
+                pickup = Picture(layout, "Parcel", CenterOn(Vector2.zero, 107), package);
+            }
             robot = Picture(layout, "Robot", CenterOn(Vector2.zero, 126), robots[0]);
+            if (game.Garden != null)
+                gardenCargo = Glyph(robot.rectTransform, "BakiDiRobot", 63, 17, 48, CourierGlyph.Shape.SeedTray);
             impact = Picture(layout, "Impact", CenterOn(Vector2.zero, 89), impactArt);
             feedbackPanel = Panel(layout, "BoardFeedbackPanel", new Rect(Board.x - 13, 906,
                 size + 26, 47), Honey, 3);
@@ -259,36 +284,41 @@ namespace KurirRobot
         {
             const float left = CommandsLeft;
             var capacity = game.CommandCapacity;
+            var hasMissionPanel = game.Market != null || game.Garden != null;
             cards = new CourierGlyph[capacity];
             slotHits = new Image[capacity];
             frames = new Image[capacity];
             Picture(layout, "BoardDivider", new Rect(808, 140, 3, 773), tint: Ink);
-            Picture(layout, "HeadingRule", new Rect(left, 156, 580, 3), tint: Ink);
-            Panel(layout, "CommandsHeading", new Rect(924, 126, 378, 61), Honey, 4);
-            Label(layout, "CommandsTitle", new Rect(944, 133, 338, 47), "Susun perintah", 36, true);
+            var headingTop = hasMissionPanel ? 302f : 126f;
+            Picture(layout, "HeadingRule", new Rect(left, headingTop + 30, 580, 3), tint: Ink);
+            Panel(layout, "CommandsHeading", new Rect(924, headingTop, 378, 61), Honey, 4);
+            Label(layout, "CommandsTitle", new Rect(944, headingTop + 7, 338, 47), "Susun perintah", 36, true);
 
+            var paletteTop = hasMissionPanel ? 375f : 208f;
+            var paletteHeight = hasMissionPanel ? 96f : PaletteHeight;
             for (var index = 0; index < paletteHits.Length; index++)
             {
                 var x = left + index * 149f;
-                var face = Skin(layout, $"Palette_{(Direction)index}", new Rect(x, 208, PaletteWidth, PaletteHeight),
+                var face = Skin(layout, $"Palette_{(Direction)index}", new Rect(x, paletteTop, PaletteWidth, paletteHeight),
                     cardSkin, Color.white, true);
                 paletteHits[index] = face;
                 face.gameObject.AddComponent<CourierCard>().Bind(this, game, (Direction)index, -1);
-                paletteArrows[index] = Glyph(face.rectTransform, "Glyph", PaletteWidth / 2, PaletteHeight / 2,
-                    78, CourierGlyph.Shape.Arrow);
+                paletteArrows[index] = Glyph(face.rectTransform, "Glyph", PaletteWidth / 2, paletteHeight / 2,
+                    hasMissionPanel ? 59 : 78, CourierGlyph.Shape.Arrow);
                 paletteArrows[index].Face((Direction)index);
                 paletteFrames[index] = Frame(layout, $"PaletteHighlight_{index}",
-                    new Rect(x - 5, 203, PaletteWidth + 10, PaletteHeight + 10), Focus);
+                    new Rect(x - 5, paletteTop - 5, PaletteWidth + 10, paletteHeight + 10), Focus);
             }
 
-            Panel(layout, "QueuePanel", new Rect(left, 405, 580, 263), Cream, 4);
-            Panel(layout, "CountBadge", new Rect(983, 381, 260, 53), Honey, 4);
-            count = Label(layout, "CardCount", new Rect(1001, 387, 224, 41), "", 30, true);
+            var queueTop = hasMissionPanel ? 513f : 405f;
+            Panel(layout, "QueuePanel", new Rect(left, queueTop, 580, hasMissionPanel ? 223 : 263), Cream, 4);
+            Panel(layout, "CountBadge", new Rect(983, queueTop - 24, 260, 53), Honey, 4);
+            count = Label(layout, "CardCount", new Rect(1001, queueTop - 18, 224, 41), "", 30, true);
             var threeRows = capacity > SlotColumns * 2;
-            var topRow = threeRows ? 448f : 445f;
-            var slotHeight = threeRows ? 60f : SlotHeight;
-            var rowSpacing = threeRows ? 73f : 105f;
-            var iconSize = threeRows ? 46f : 58f;
+            var topRow = hasMissionPanel ? 554f : threeRows ? 448f : 445f;
+            var slotHeight = hasMissionPanel ? (threeRows ? 48f : 70f) : threeRows ? 60f : SlotHeight;
+            var rowSpacing = hasMissionPanel ? (threeRows ? 57f : 83f) : threeRows ? 73f : 105f;
+            var iconSize = hasMissionPanel ? (threeRows ? 38f : 49f) : threeRows ? 46f : 58f;
             for (var index = 0; index < cards.Length; index++)
             {
                 var x = left + 37 + index % SlotColumns * 130f;
@@ -302,17 +332,19 @@ namespace KurirRobot
                     new Rect(x - 4, y - 4, SlotWidth + 8, slotHeight + 8), Focus);
             }
 
-            run = Action(layout, "Jalankan", new Rect(left, 693, 580, 116), primary,
-                "Jalankan", CourierGlyph.Shape.Play, game.Run, 62, 56);
+            var runTop = hasMissionPanel ? 754f : 693f;
+            var runHeight = hasMissionPanel ? 88f : 116f;
+            run = Action(layout, "Jalankan", new Rect(left, runTop, 580, runHeight), primary,
+                "Jalankan", CourierGlyph.Shape.Play, game.Run, hasMissionPanel ? 52 : 62, 56);
             run.transition = Selectable.Transition.SpriteSwap;
             run.spriteState = new SpriteState
             {
                 pressedSprite = NineSlice(pressed, 35f, 1.3f),
                 disabledSprite = NineSlice(disabled, 35f, 1.3f)
             };
-            runFrame = Frame(layout, "RunHighlight", new Rect(left - 5, 688, 590, 126), Focus);
+            runFrame = Frame(layout, "RunHighlight", new Rect(left - 5, runTop - 5, 590, runHeight + 10), Focus);
 
-            reset = Action(layout, "Ulangi", new Rect(left, 832, showHint ? 278 : 580, 84), secondary,
+            reset = Action(layout, "Ulangi", new Rect(left, hasMissionPanel ? 861 : 832, showHint ? 278 : 580, hasMissionPanel ? 66 : 84), secondary,
                 "Ulangi", CourierGlyph.Shape.Reset, game.ResetRoute, 38, 48);
             if (showHint)
                 hint = Action(layout, "Petunjuk", new Rect(left + 294, 832, 286, 84), secondary,
@@ -389,12 +421,13 @@ namespace KurirRobot
                 primary, "Lanjutkan", CourierGlyph.Shape.Play, game.TogglePause, 39, 44);
             Action(pauseContent, "UlangiTahap", new Rect(500, 377, 440, 77),
                 secondary, "Ulangi Tahap", CourierGlyph.Shape.Reset, game.Restart, 36, 44);
-            if (game.Workshop == null)
+            var storyChapter = game.StoryChapter;
+            if (!storyChapter.HasValue)
                 Action(pauseContent, "MenuUtama", new Rect(500, 468, 440, 77),
                     secondary, "Menu Utama", null, () => CourierFlow.Open(CourierFlow.Main), 36, 44, homeIcon);
             else
-                Action(pauseContent, "PilihCerita", new Rect(500, 468, 440, 77),
-                    secondary, "Pilih Cerita", null, () => CourierFlow.OpenStory(CourierFlow.StoryPage.Chapters), 36, 44, homeIcon);
+                Action(pauseContent, "PilihLevel", new Rect(500, 468, 440, 77),
+                    secondary, "Pilih Level", null, () => CourierFlow.Open(CourierFlow.LevelSelectionScene(storyChapter.Value)), 36, 44, homeIcon);
             Picture(pauseContent, "Divider", new Rect(500, 571, 440, 3), tint: Ink);
             Label(pauseContent, "MusicLabel", new Rect(503, 598, 163, 40), "Musik", 28, true,
                 TextAlignmentOptions.MidlineLeft);
@@ -413,21 +446,18 @@ namespace KurirRobot
             stamp.rectTransform.pivot = new Vector2(0.5f, 0.5f);
             stamp.rectTransform.anchoredPosition = new Vector2(stampBox.center.x, -stampBox.center.y);
             Label(resultContent, "ResultTitle", new Rect(468, 417, 504, 60),
-                game.Workshop?.Title ?? "Paket sampai di tujuan!", 36, true);
+                game.Garden?.Title ?? game.Market?.Title ?? game.Workshop?.Title ?? "Paket sampai di tujuan!", 36, true);
             var compare = game.ShortestRoute.HasValue;
             resultStats = Label(resultContent, "ResultStats", new Rect(455, compare ? 477 : 490, 530, 48), "", 26);
             if (compare)
                 resultComparison = Label(resultContent, "RuteTerpendek", new Rect(455, 525, 530, 35), "", 23, true);
-            if (game.Workshop == null)
+            if (!storyChapter.HasValue)
                 Action(resultContent, "PilihTahap", new Rect(451, 571, 259, 79),
                     primary, "Pilih Tahap", null, () => CourierFlow.Open(CourierFlow.Stages), 31).interactable =
                     CourierFlow.IsAvailable(CourierFlow.Stages);
             else
-            {
-                var level = CourierFlow.WorkshopLevelIndex;
-                Action(resultContent, "LanjutBengkel", new Rect(451, 571, 259, 79),
-                    primary, "Lanjut", CourierGlyph.Shape.Play, () => CourierFlow.ContinueWorkshop(level), 31);
-            }
+                Action(resultContent, "Lanjut" + CourierFlow.ChapterScene(storyChapter.Value), new Rect(451, 571, 259, 79),
+                    primary, "Lanjut", CourierGlyph.Shape.Play, () => CourierFlow.ContinueStory(storyChapter.Value), 31);
             Action(resultContent, "MainLagi", new Rect(730, 571, 259, 79),
                 secondary, "Main lagi", null, game.Restart, 31);
         }
@@ -438,7 +468,9 @@ namespace KurirRobot
             var baseSprite = robots[index];
             var box = CenterOn(square, 126);
             robot.sprite = baseSprite;
-            if (carrying && robotsWithParcel != null && index < robotsWithParcel.Length &&
+            if (gardenCargo != null)
+                gardenCargo.enabled = carrying;
+            else if (carrying && robotsWithParcel != null && index < robotsWithParcel.Length &&
                 robotsWithParcel[index] != null)
             {
                 var parcelSprite = robotsWithParcel[index];
@@ -540,15 +572,27 @@ namespace KurirRobot
             }
         }
 
-        internal void MarkImpact(Vector2 square)
+        internal void MarkImpact(Vector2 square, bool rough = false)
         {
+            if (rough)
+            {
+                Place(gardenImpact.rectTransform, CenterOn(square, Cell - 4));
+                gardenImpact.enabled = true;
+                return;
+            }
+
             square.x = Mathf.Clamp(square.x, -0.19f, CourierGame.BoardSize - 0.81f);
             square.y = Mathf.Clamp(square.y, -0.19f, CourierGame.BoardSize - 0.81f);
             Place(impact.rectTransform, CenterOn(square, 86));
             impact.enabled = true;
         }
 
-        internal void ClearImpact() => impact.enabled = false;
+        internal void ClearImpact()
+        {
+            impact.enabled = false;
+            if (gardenImpact != null)
+                gardenImpact.enabled = false;
+        }
 
         internal void DragCard(Direction direction, Vector2 screenPoint)
         {

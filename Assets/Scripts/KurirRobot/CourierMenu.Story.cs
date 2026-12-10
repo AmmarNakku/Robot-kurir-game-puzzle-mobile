@@ -10,6 +10,10 @@ namespace KurirRobot
         [SerializeField] private Texture2D stormStoryboard;
         [SerializeField] private Texture2D workshopDialogue;
         [SerializeField] private Texture2D marketGate;
+        [SerializeField] private Texture2D marketDialogue;
+        [SerializeField] private Texture2D parkGate;
+        [SerializeField] private Texture2D gardenDialogue;
+        [SerializeField] private Texture2D gardenEnding;
 
         private static readonly string[] Prologue =
         {
@@ -19,7 +23,7 @@ namespace KurirRobot
             "Dengan gerbang utama masih macet, Robot mencari Rani di pintu servis."
         };
 
-        private static readonly (bool Rani, string Text)[] WorkshopIntro =
+        private static readonly (bool Resident, string Text)[] WorkshopIntro =
         {
             (false, "Paket suku cadang buat Bengkel Rani. Aku taruh di mana?"),
             (true, "Di meja dekat bendera hijau. Tapi pintu servisnya masih terkunci."),
@@ -28,29 +32,67 @@ namespace KurirRobot
             (false, "Oke. Aku cari rute yang lewat paket, sakelar, dan meja.")
         };
 
-        private static readonly (bool Rani, string Text)[] WorkshopEnding =
+        private static readonly (bool Resident, string Text)[] WorkshopEnding =
         {
             (true, "Nah, motornya hidup lagi. Coba lihat, gerbangnya mulai bergerak!"),
             (false, "Jalan ke Pasar terbuka. Ada kiriman yang menunggu di sana?")
+        };
+
+        private static readonly (bool Resident, string Text)[] MarketIntro =
+        {
+            (false, "Bu Sari, ada dua paket di sini. Yang mana dulu?"),
+            (true, "Yang berlogo apel dulu, ke Kios Buah. Setelah itu, antar paket roti ke Kios Roti."),
+            (false, "Kalau aku lewat paket roti dulu, boleh langsung kuambil?"),
+            (true, "Tunggu sampai kiriman pertama sampai. Urutan tiap pengiriman ada di daftar."),
+            (false, "Siap! Aku susun satu rute untuk kedua paket.")
+        };
+
+        private static readonly (bool Resident, string Text)[] MarketEnding =
+        {
+            (true, "Semua paket sudah sampai. Kami juga sudah memindahkan peti dari lorong belakang."),
+            (false, "Oh, lorong itu tembus ke Taman Kota!"),
+            (true, "Betul. Terima kasih, Kurir. Sekarang warga bisa lewat lagi.")
+        };
+
+        private static readonly (bool Resident, string Text)[] GardenIntro =
+        {
+            (false, "Pak Jaya, baki benihnya aku antar ke mana?"),
+            (true, "Ke meja semai dekat bendera hijau. Kalau terguncang, benihnya bisa tumpah."),
+            (false, "Batu yang mencuat itu boleh kulewati waktu masih kosong?"),
+            (true, "Boleh. Setelah ambil baki, cari jalur yang rata."),
+            (false, "Siap. Aku cek jalur ke baki dan ke meja sebelum berangkat.")
+        };
+
+        private static readonly (bool Resident, string Text)[] GardenEnding =
+        {
+            (true, "Baki benih sampai dengan selamat. Ayo kita mulai menanam."),
+            (false, "Gerbang, pasar, dan taman sudah bisa dilalui lagi. Aku bantu siram, ya?"),
+            (true, "Boleh! Nanti kalau bunganya mekar, mampir lagi, Kurir.")
         };
 
         private static readonly Color32 BubblePaper = new Color32(255, 245, 215, 255);
         private static readonly Color32 Amber = new Color32(255, 209, 100, 255);
         private RectTransform storyContent;
         private CourierFlow.StoryPage storyPage;
-        private bool inWorkshopIntro;
+        private bool inChapterIntro;
 
         private void ShowStoryPage(CourierFlow.StoryPage page)
         {
             storyPage = page;
-            inWorkshopIntro = false;
+            inChapterIntro = false;
             switch (page)
             {
                 case CourierFlow.StoryPage.Prologue:
                     ShowPrologue(0);
                     break;
                 case CourierFlow.StoryPage.WorkshopEnding:
-                    ShowDialogue(0, ending: true);
+                    ShowDialogue(CourierFlow.Chapter.Workshop, 0, ending: true);
+                    break;
+                case CourierFlow.StoryPage.MarketEnding:
+                    ShowDialogue(CourierFlow.Chapter.Market, 0, ending: true);
+                    break;
+                case CourierFlow.StoryPage.GardenEnding:
+                    ShowDialogue(CourierFlow.Chapter.Garden, 0, ending: true);
                     break;
                 default:
                     BuildChapterSelection();
@@ -60,7 +102,11 @@ namespace KurirRobot
 
         private void BackFromStory()
         {
-            if (inWorkshopIntro || storyPage == CourierFlow.StoryPage.WorkshopEnding)
+            if (inChapterIntro)
+                ShowChapterLevels(levelsChapter);
+            else if (gameObject.scene.name == CourierFlow.LevelSelectionScene(levelsChapter))
+                NavigateStory(CourierFlow.StoryPage.Chapters);
+            else if (storyPage is CourierFlow.StoryPage.WorkshopEnding or CourierFlow.StoryPage.MarketEnding or CourierFlow.StoryPage.GardenEnding)
                 ShowStoryPage(CourierFlow.StoryPage.Chapters);
             else
                 Navigate(CourierFlow.Main);
@@ -109,24 +155,33 @@ namespace KurirRobot
             Label(storyContent, "Heading", new Rect(286, 23, 868, 105), "Pilih Cerita", 79);
             Image(storyContent, "Underline", new Rect(493, 131, 454, 6), null, Accent);
 
-            var completed = CourierFlow.WorkshopLevelsCompleted;
-            var finished = completed == WorkshopLevel.Count;
-            var workshop = ChapterCard(0, "Bengkel", workshopDialogue, CourierFlow.IsAvailable(CourierFlow.Workshop));
-            Label(workshop, "Progres", new Rect(25, 397, 388, 47), $"{completed} / {WorkshopLevel.Count} level selesai", 28);
-            if (finished && completedIcon != null)
-                Image(workshop, "Selesai", new Rect(367, 38, 44, 44), completedIcon, Color.white);
-            FocusStoryButton(Button(workshop, "MainkanBengkel", new Rect(25, 477, 388, 85),
-                finished ? "Main Lagi" : completed > 0 ? "Lanjutkan" : "Mainkan", primarySkin, () =>
-                {
-                    inWorkshopIntro = true;
-                    ShowDialogue(0, ending: false);
-                }, 38, glyph: CourierGlyph.Shape.Play));
+            var workshopButton = AddPlayableChapter(0, CourierFlow.Chapter.Workshop, workshopDialogue);
+            var marketButton = AddPlayableChapter(1, CourierFlow.Chapter.Market, marketDialogue, "Selesaikan Bengkel");
+            var gardenButton = AddPlayableChapter(2, CourierFlow.Chapter.Garden, gardenDialogue, "Selesaikan Pasar");
+            FocusStoryButton(gardenButton ?? marketButton ?? workshopButton);
+        }
 
-            var market = ChapterCard(1, "Pasar", marketGate, false);
-            Status(market, new Rect(25, 477, 388, 85),
-                finished ? "Segera Hadir" : "Selesaikan Bengkel", finished ? null : lockedIcon);
-            var park = ChapterCard(2, "Taman Kota", null, false);
-            Status(park, new Rect(25, 477, 388, 85), "Selesaikan Pasar", lockedIcon);
+        private Button AddPlayableChapter(int index, CourierFlow.Chapter chapter, Texture2D preview, string prerequisite = null)
+        {
+            var allowed = CourierFlow.ChapterUnlocked(chapter);
+            var scene = CourierFlow.LevelSelectionScene(chapter);
+            var available = allowed && CourierFlow.IsAvailable(scene);
+            var title = CourierFlow.ChapterTitle(chapter);
+            var card = ChapterCard(index, title, preview, available);
+            var buttonRect = new Rect(25, 477, 388, 85);
+            if (!available)
+            {
+                Status(card, buttonRect, allowed ? "Segera Hadir" : prerequisite, allowed ? null : lockedIcon);
+                return null;
+            }
+
+            var completed = CourierFlow.LevelsCompleted(chapter);
+            Label(card, "Progres", new Rect(25, 397, 388, 47),
+                $"{completed} / {CourierFlow.LevelCount(chapter)} level selesai", 28);
+            if (CourierFlow.ChapterCompleted(chapter) && completedIcon != null)
+                Image(card, "Selesai", new Rect(367, 38, 44, 44), completedIcon, Color.white);
+            return Button(card, "Mainkan" + CourierFlow.ChapterScene(chapter), buttonRect, "Pilih Level", primarySkin, () => Navigate(scene), 38,
+                glyph: CourierGlyph.Shape.Play);
         }
 
         private RectTransform ChapterCard(int index, string title, Texture2D preview, bool available)
@@ -151,17 +206,35 @@ namespace KurirRobot
             return card;
         }
 
-        private void ShowDialogue(int index, bool ending)
+        private Texture2D ChapterIntroArt(CourierFlow.Chapter chapter) => chapter switch
         {
-            NewStoryContent(ending ? "JalurKePasar" : "DialogBengkel");
-            StoryArt(storyContent, "Latar", new Rect(Vector2.zero, ReferenceSize), ending ? marketGate : workshopDialogue);
+            CourierFlow.Chapter.Market => marketDialogue,
+            CourierFlow.Chapter.Garden => gardenDialogue,
+            _ => workshopDialogue
+        };
+
+        private void ShowDialogue(CourierFlow.Chapter chapter, int index, bool ending)
+        {
+            var (endingScene, endingArt, introLines, endingLines, residentName) = chapter switch
+            {
+                CourierFlow.Chapter.Market => ("JalurKeTaman", parkGate, MarketIntro, MarketEnding, "Bu Sari"),
+                CourierFlow.Chapter.Garden => ("TamanTumbuhKembali", gardenEnding, GardenIntro, GardenEnding, "Pak Jaya"),
+                _ => ("JalurKePasar", marketGate, WorkshopIntro, WorkshopEnding, "Rani")
+            };
+            var scene = ending ? endingScene : "Dialog" + CourierFlow.ChapterScene(chapter);
+            var art = ending ? endingArt : ChapterIntroArt(chapter);
+            NewStoryContent(scene);
+            StoryArt(storyContent, "Latar", new Rect(Vector2.zero, ReferenceSize), art);
             Button(storyContent, "Kembali", new Rect(36, 28, 205, 64), "Kembali", secondarySkin, BackFromStory, 28,
                 glyph: CourierGlyph.Shape.Arrow);
 
-            var lines = ending ? WorkshopEnding : WorkshopIntro;
-            var (rani, dialogue) = lines[index];
-            var left = ending ? (rani ? 70f : 470f) : (rani ? 470f : 70f);
-            var tailX = ending ? (rani ? 360f : 876f) : (rani ? 840f : 390f);
+            var lines = ending ? endingLines : introLines;
+            var (resident, dialogue) = lines[index];
+            var workshop = chapter == CourierFlow.Chapter.Workshop;
+            var reverse = ending && workshop;
+            var left = resident != reverse ? 470f : 70f;
+            var tailX = !workshop ? (resident ? 1030f : 365f) :
+                reverse ? (resident ? 360f : 876f) : (resident ? 840f : 390f);
             var bubbleRect = new Rect(left, 654, 765, 132);
             Skin(storyContent, "BubbleOutline", bubbleRect, panelSkin, Ink);
             var bubble = Skin(storyContent, "Bubble", new Rect(left + 4, 658, 757, 124), panelSkin, BubblePaper).rectTransform;
@@ -170,23 +243,22 @@ namespace KurirRobot
             tail.SetShape(CourierGlyph.Shape.SpeechTail);
             var label = Label(bubble, "Dialog", new Rect(27, 22, 700, 91), dialogue, 32, TextAlignmentOptions.MidlineLeft);
             label.textWrappingMode = TextWrappingModes.Normal;
-            Skin(storyContent, "LatarNama", new Rect(left + 25, 624, rani ? 130 : 235, 49), secondarySkin,
-                rani ? Amber : Accent);
-            Label(storyContent, "Nama", new Rect(left + 25, 624, rani ? 130 : 235, 49), rani ? "Rani" : "Kurir Robot", 28);
+            var residentWidth = chapter == CourierFlow.Chapter.Garden ? 184 : 155;
+            var nameRect = new Rect(left + 25, 624, resident ? residentWidth : 235, 49);
+            Skin(storyContent, "LatarNama", nameRect, secondarySkin, resident ? Amber : Accent);
+            var nameTextRect = new Rect(nameRect.x + 14, nameRect.y, nameRect.width - 28, nameRect.height);
+            FitLabelWidth(Label(storyContent, "Nama", nameTextRect, resident ? residentName : "Kurir Robot", 28));
 
             var last = index + 1 == lines.Length;
             FocusStoryButton(Button(storyContent, "LanjutDialog", new Rect(1245, 724, 160, 64),
                 last ? (ending ? "Pilih Cerita" : "Mainkan") : "Lanjut", primarySkin, () =>
                 {
                     if (!last)
-                        ShowDialogue(index + 1, ending);
+                        ShowDialogue(chapter, index + 1, ending);
                     else if (ending)
                         ShowStoryPage(CourierFlow.StoryPage.Chapters);
-                    else if (!navigating && CourierFlow.IsAvailable(CourierFlow.Workshop))
-                    {
-                        navigating = true;
-                        CourierFlow.OpenWorkshop();
-                    }
+                    else
+                        LoadLevel(chapter, 0);
                 }, 25));
         }
 
@@ -200,7 +272,7 @@ namespace KurirRobot
 
         private static void FocusStoryButton(Button button)
         {
-            if (EventSystem.current != null)
+            if (button != null && EventSystem.current != null)
                 EventSystem.current.SetSelectedGameObject(button.gameObject);
         }
     }
