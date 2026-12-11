@@ -1,0 +1,1937 @@
+fileFormatVersion: 2
+guid: 70ad4df5313889b40bb986adb9e2d324
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -780477921032284580
+    second: Terkirim_0
+  - first:
+      213: 952434510433473474
+    second: Terkirim_1
+  - first:
+      213: -2786587265240281579
+    second: Terkirim_2
+  - first:
+      213: 8724808841909711073
+    second: Terkirim_3
+  - first:
+      213: 2927745969467616
+    second: Terkirim_4
+  - first:
+      213: -3488916749907634184
+    second: Terkirim_5
+  - first:
+      213: 1844662380506203596
+    second: Terkirim_6
+  - first:
+      213: 4893315645171332267
+    second: Terkirim_7
+  - first:
+      213: 3397888135999234244
+    second: Terkirim_8
+  - first:
+      213: 4657906557424342748
+    second: Terkirim_9
+  - first:
+      213: 2149964419969317854
+    second: Terkirim_10
+  - first:
+      213: 6320089181312049675
+    second: Terkirim_11
+  - first:
+      213: -9205953706454040416
+    second: Terkirim_12
+  - first:
+      213: 5563473776170276440
+    second: Terkirim_13
+  - first:
+      213: -7128739649778356157
+    second: Terkirim_14
+  - first:
+      213: -3246715553584361000
+    second: Terkirim_15
+  - first:
+      213: 5837301173560287197
+    second: Terkirim_16
+  - first:
+      213: 6698073294187899300
+    second: Terkirim_17
+  - first:
+      213: 7581573775477166184
+    second: Terkirim_18
+  - first:
+      213: 2879469828884497479
+    second: Terkirim_19
+  - first:
+      213: 8718110829360587197
+    second: Terkirim_20
+  - first:
+      213: -247082593208370462
+    second: Terkirim_21
+  - first:
+      213: -8061805737399893295
+    second: Terkirim_22
+  - first:
+      213: -1848178282291130381
+    second: Terkirim_23
+  - first:
+      213: 7911751375079599596
+    second: Terkirim_24
+  - first:
+      213: -8496137037089912141
+    second: Terkirim_25
+  - first:
+      213: 314596795661243029
+    second: Terkirim_26
+  - first:
+      213: 7857672494699255776
+    second: Terkirim_27
+  - first:
+      213: -5785838814698173688
+    second: Terkirim_28
+  - first:
+      213: 8865053765876200006
+    second: Terkirim_29
+  - first:
+      213: -1165859558890719732
+    second: Terkirim_30
+  - first:
+      213: -972372434514600187
+    second: Terkirim_31
+  - first:
+      213: -4770641180101930377
+    second: Terkirim_32
+  - first:
+      213: -933506635705195250
+    second: Terkirim_33
+  - first:
+      213: -1181668757673337904
+    second: Terkirim_34
+  - first:
+      213: 5977698290198337930
+    second: Terkirim_35
+  - first:
+      213: 4084454200628928644
+    second: Terkirim_36
+  - first:
+      213: -54408192706296597
+    second: Terkirim_37
+  - first:
+      213: 1057066021409286328
+    second: Terkirim_38
+  - first:
+      213: 6974159019915972084
+    second: Terkirim_39
+  - first:
+      213: -4751531869923850198
+    second: Terkirim_40
+  - first:
+      213: 1294278224650118404
+    second: Terkirim_41
+  - first:
+      213: 1804882562045893434
+    second: Terkirim_42
+  - first:
+      213: 3989242510846205062
+    second: Terkirim_43
+  - first:
+      213: 7966524326682419188
+    second: Terkirim_44
+  - first:
+      213: 1843788596431572830
+    second: Terkirim_45
+  - first:
+      213: 4046225508883844918
+    second: Terkirim_46
+  - first:
+      213: -6222375058588809610
+    second: Terkirim_47
+  - first:
+      213: -5863383590804807608
+    second: Terkirim_48
+  - first:
+      213: 4427801672523089096
+    second: Terkirim_49
+  - first:
+      213: 1704597728800898508
+    second: Terkirim_50
+  - first:
+      213: 2049130295292480629
+    second: Terkirim_51
+  - first:
+      213: -1931894489719714126
+    second: Terkirim_52
+  - first:
+      213: 4769469252932485286
+    second: Terkirim_53
+  - first:
+      213: 6092667523761270041
+    second: Terkirim_54
+  - first:
+      213: -7725124438122699839
+    second: Terkirim_55
+  - first:
+      213: -2673092691330258517
+    second: Terkirim_56
+  - first:
+      213: -1780493778465962853
+    second: Terkirim_57
+  - first:
+      213: -5310067366652822317
+    second: Terkirim_58
+  - first:
+      213: -4950524621333186319
+    second: Terkirim_59
+  - first:
+      213: 628510892571792632
+    second: Terkirim_60
+  - first:
+      213: -7129943636767454801
+    second: Terkirim_61
+  - first:
+      213: -6689660919110912146
+    second: Terkirim_62
+  - first:
+      213: 8699263061387160490
+    second: Terkirim_63
+  - first:
+      213: 3182070745520458290
+    second: Terkirim_64
+  - first:
+      213: 8384436415251226374
+    second: Terkirim_65
+  - first:
+      213: 7823633338852653007
+    second: Terkirim_66
+  - first:
+      213: -4911378164499818524
+    second: Terkirim_67
+  - first:
+      213: -36718373214045389
+    second: Terkirim_68
+  - first:
+      213: -2966225977325599774
+    second: Terkirim_69
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Terkirim_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1757
+        height: 857
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c56d5d9477f2b25f0800000000000000
+      internalID: -780477921032284580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Terkirim_1
+      rect:
+        serializedVersion: 2
+        x: 1133
+        y: 846
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c3d53a142ab73d00800000000000000
+      internalID: 952434510433473474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Terkirim_2
+      rect:
+        serializedVersion: 2
+        x: 1222
+        y: 819
+        width: 37
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51ec9bf65ad0459d0800000000000000
+      internalID: -2786587265240281579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Terkirim_3
+      rect:
+        serializedVersion: 2
+        x: 1284
+        y: 824
+        width: 25
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e0373b6a6fb41970800000000000000
+      internalID: 8724808841909711073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Terkirim_4
+      rect:
+        serializedVersion: 2
+        x: 1433
+        y: 819
+        width: 32
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e0b08af4c66a0000800000000000000
+      internalID: 2927745969467616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Terkirim_5
+      rect:
+        serializedVersion: 2
+        x: 1498
+        y: 838
+        width: 17
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f758d673b0e49fc0800000000000000
+      internalID: -3488916749907634184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Terkirim_6
+      rect:
+        serializedVersion: 2
+        x: 1163
+        y: 819
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc5499069ae899910800000000000000
+      internalID: 1844662380506203596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Terkirim_7
+      rect:
+        serializedVersion: 2
+        x: 1173
+        y: 821
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba47c4447ac88e340800000000000000
+      internalID: 4893315645171332267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Terkirim_8
+      rect:
+        serializedVersion: 2
+        x: 1209
+        y: 821
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c0afb4c149b72f20800000000000000
+      internalID: 3397888135999234244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Terkirim_9
+      rect:
+        serializedVersion: 2
+        x: 1224
+        y: 747
+        width: 156
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd69d38d55534a040800000000000000
+      internalID: 4657906557424342748
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Terkirim_10
+      rect:
+        serializedVersion: 2
+        x: 1304
+        y: 820
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: edbfffbbf3536dd10800000000000000
+      internalID: 2149964419969317854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Terkirim_11
+      rect:
+        serializedVersion: 2
+        x: 1334
+        y: 821
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b02e4e800a775b750800000000000000
+      internalID: 6320089181312049675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Terkirim_12
+      rect:
+        serializedVersion: 2
+        x: 1383
+        y: 829
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a0cd1411e1ed3080800000000000000
+      internalID: -9205953706454040416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Terkirim_13
+      rect:
+        serializedVersion: 2
+        x: 1449
+        y: 821
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85694d14ced653d40800000000000000
+      internalID: 5563473776170276440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Terkirim_14
+      rect:
+        serializedVersion: 2
+        x: 1470
+        y: 826
+        width: 11
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 340f7b6ee01a11d90800000000000000
+      internalID: -7128739649778356157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Terkirim_15
+      rect:
+        serializedVersion: 2
+        x: 998
+        y: 813
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d15ed5e76951f2d0800000000000000
+      internalID: -3246715553584361000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Terkirim_16
+      rect:
+        serializedVersion: 2
+        x: 998
+        y: 788
+        width: 27
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ddf18017d72420150800000000000000
+      internalID: 5837301173560287197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Terkirim_17
+      rect:
+        serializedVersion: 2
+        x: 1014
+        y: 803
+        width: 13
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a9a9935c2654fc50800000000000000
+      internalID: 6698073294187899300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Terkirim_18
+      rect:
+        serializedVersion: 2
+        x: 1062
+        y: 803
+        width: 28
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 860dbbd0e29273960800000000000000
+      internalID: 7581573775477166184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Terkirim_19
+      rect:
+        serializedVersion: 2
+        x: 1129
+        y: 805
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7448d14ad8ee5f720800000000000000
+      internalID: 2879469828884497479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Terkirim_20
+      rect:
+        serializedVersion: 2
+        x: 911
+        y: 793
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db12688db93fcf870800000000000000
+      internalID: 8718110829360587197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Terkirim_21
+      rect:
+        serializedVersion: 2
+        x: 917
+        y: 795
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2eaf1a9c0bf229cf0800000000000000
+      internalID: -247082593208370462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Terkirim_22
+      rect:
+        serializedVersion: 2
+        x: 952
+        y: 789
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d2c2162566be1090800000000000000
+      internalID: -8061805737399893295
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Terkirim_23
+      rect:
+        serializedVersion: 2
+        x: 1064
+        y: 790
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ff0272f4a3f956e0800000000000000
+      internalID: -1848178282291130381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Terkirim_24
+      rect:
+        serializedVersion: 2
+        x: 1111
+        y: 772
+        width: 73
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cede3d615ff2ccd60800000000000000
+      internalID: 7911751375079599596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Terkirim_25
+      rect:
+        serializedVersion: 2
+        x: 1168
+        y: 785
+        width: 20
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ba47351168a71a80800000000000000
+      internalID: -8496137037089912141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Terkirim_26
+      rect:
+        serializedVersion: 2
+        x: 1397
+        y: 795
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5925ddc6e1cad5400800000000000000
+      internalID: 314596795661243029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Terkirim_27
+      rect:
+        serializedVersion: 2
+        x: 1435
+        y: 795
+        width: 7
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e718ef808f0c0d60800000000000000
+      internalID: 7857672494699255776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Terkirim_28
+      rect:
+        serializedVersion: 2
+        x: 1449
+        y: 763
+        width: 42
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80b8f32b04294bfa0800000000000000
+      internalID: -5785838814698173688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Terkirim_29
+      rect:
+        serializedVersion: 2
+        x: 1498
+        y: 787
+        width: 39
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6423ac55e6ff60b70800000000000000
+      internalID: 8865053765876200006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Terkirim_30
+      rect:
+        serializedVersion: 2
+        x: 1683
+        y: 765
+        width: 28
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c06335e78e802dfe0800000000000000
+      internalID: -1165859558890719732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Terkirim_31
+      rect:
+        serializedVersion: 2
+        x: 877
+        y: 770
+        width: 7
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50f10633c607182f0800000000000000
+      internalID: -972372434514600187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Terkirim_32
+      rect:
+        serializedVersion: 2
+        x: 1080
+        y: 774
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7729c256f174bcdb0800000000000000
+      internalID: -4770641180101930377
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Terkirim_33
+      rect:
+        serializedVersion: 2
+        x: 1371
+        y: 754
+        width: 41
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e05625729a48b03f0800000000000000
+      internalID: -933506635705195250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Terkirim_34
+      rect:
+        serializedVersion: 2
+        x: 1411
+        y: 772
+        width: 23
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0db14b0968ed99fe0800000000000000
+      internalID: -1181668757673337904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Terkirim_35
+      rect:
+        serializedVersion: 2
+        x: 1493
+        y: 785
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a895bb97cec05f250800000000000000
+      internalID: 5977698290198337930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Terkirim_36
+      rect:
+        serializedVersion: 2
+        x: 1667
+        y: 775
+        width: 15
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 480e6d18475eea830800000000000000
+      internalID: 4084454200628928644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Terkirim_37
+      rect:
+        serializedVersion: 2
+        x: 1681
+        y: 777
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be4ced87904be3ff0800000000000000
+      internalID: -54408192706296597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Terkirim_38
+      rect:
+        serializedVersion: 2
+        x: 806
+        y: 773
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b86c3622f37bae00800000000000000
+      internalID: 1057066021409286328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Terkirim_39
+      rect:
+        serializedVersion: 2
+        x: 1104
+        y: 757
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4fd8d2d8da039c060800000000000000
+      internalID: 6974159019915972084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Terkirim_40
+      rect:
+        serializedVersion: 2
+        x: 1655
+        y: 761
+        width: 13
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a28cd3260fa2f0eb0800000000000000
+      internalID: -4751531869923850198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Terkirim_41
+      rect:
+        serializedVersion: 2
+        x: 1193
+        y: 759
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4052bcc103336f110800000000000000
+      internalID: 1294278224650118404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Terkirim_42
+      rect:
+        serializedVersion: 2
+        x: 1202
+        y: 741
+        width: 18
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3bda04a02b3c0910800000000000000
+      internalID: 1804882562045893434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Terkirim_43
+      rect:
+        serializedVersion: 2
+        x: 1445
+        y: 761
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68c10ed7de2ac5730800000000000000
+      internalID: 3989242510846205062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Terkirim_44
+      rect:
+        serializedVersion: 2
+        x: 1742
+        y: 468
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ffd96aaaa7ce8e60800000000000000
+      internalID: 7966524326682419188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Terkirim_45
+      rect:
+        serializedVersion: 2
+        x: 1167
+        y: 80
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5f483ba5f3769910800000000000000
+      internalID: 1843788596431572830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Terkirim_46
+      rect:
+        serializedVersion: 2
+        x: 1580
+        y: 88
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63f452a99a4172830800000000000000
+      internalID: 4046225508883844918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Terkirim_47
+      rect:
+        serializedVersion: 2
+        x: 647
+        y: 69
+        width: 10
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 676409d0adea5a9a0800000000000000
+      internalID: -6222375058588809610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Terkirim_48
+      rect:
+        serializedVersion: 2
+        x: 677
+        y: 51
+        width: 24
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 840a93090b311aea0800000000000000
+      internalID: -5863383590804807608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Terkirim_49
+      rect:
+        serializedVersion: 2
+        x: 841
+        y: 45
+        width: 13
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c48e926926b27d30800000000000000
+      internalID: 4427801672523089096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Terkirim_50
+      rect:
+        serializedVersion: 2
+        x: 1032
+        y: 65
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ccd7d1e5a92f7a710800000000000000
+      internalID: 1704597728800898508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Terkirim_51
+      rect:
+        serializedVersion: 2
+        x: 1209
+        y: 71
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57c46659529ff6c10800000000000000
+      internalID: 2049130295292480629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Terkirim_52
+      rect:
+        serializedVersion: 2
+        x: 589
+        y: 43
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2bec8bc72388035e0800000000000000
+      internalID: -1931894489719714126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Terkirim_53
+      rect:
+        serializedVersion: 2
+        x: 698
+        y: 53
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a0403c040f803240800000000000000
+      internalID: 4769469252932485286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Terkirim_54
+      rect:
+        serializedVersion: 2
+        x: 798
+        y: 49
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91d695025d08d8450800000000000000
+      internalID: 6092667523761270041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Terkirim_55
+      rect:
+        serializedVersion: 2
+        x: 810
+        y: 51
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c3e104c048dac490800000000000000
+      internalID: -7725124438122699839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Terkirim_56
+      rect:
+        serializedVersion: 2
+        x: 820
+        y: 30
+        width: 24
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba921912c5447ead0800000000000000
+      internalID: -2673092691330258517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Terkirim_57
+      rect:
+        serializedVersion: 2
+        x: 917
+        y: 30
+        width: 16
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b944eb9875a6a47e0800000000000000
+      internalID: -1780493778465962853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Terkirim_58
+      rect:
+        serializedVersion: 2
+        x: 986
+        y: 44
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3dcb34d2dd9de46b0800000000000000
+      internalID: -5310067366652822317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Terkirim_59
+      rect:
+        serializedVersion: 2
+        x: 564
+        y: 23
+        width: 18
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f83c9df5143c4bb0800000000000000
+      internalID: -4950524621333186319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Terkirim_60
+      rect:
+        serializedVersion: 2
+        x: 578
+        y: 31
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f49439a35be8b800800000000000000
+      internalID: 628510892571792632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Terkirim_61
+      rect:
+        serializedVersion: 2
+        x: 603
+        y: 25
+        width: 25
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa94be5d90a5d0d90800000000000000
+      internalID: -7129943636767454801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Terkirim_62
+      rect:
+        serializedVersion: 2
+        x: 851
+        y: 37
+        width: 19
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e67b49066dc8923a0800000000000000
+      internalID: -6689660919110912146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Terkirim_63
+      rect:
+        serializedVersion: 2
+        x: 925
+        y: 29
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aaba8a5e9adf9b870800000000000000
+      internalID: 8699263061387160490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Terkirim_64
+      rect:
+        serializedVersion: 2
+        x: 943
+        y: 33
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23ac8e4db7cf82c20800000000000000
+      internalID: 3182070745520458290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Terkirim_65
+      rect:
+        serializedVersion: 2
+        x: 952
+        y: 27
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60f16ec3f708b5470800000000000000
+      internalID: 8384436415251226374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Terkirim_66
+      rect:
+        serializedVersion: 2
+        x: 990
+        y: 31
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc7373ff111239c60800000000000000
+      internalID: 7823633338852653007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Terkirim_67
+      rect:
+        serializedVersion: 2
+        x: 599
+        y: 15
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e7d06bb49747dbb0800000000000000
+      internalID: -4911378164499818524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Terkirim_68
+      rect:
+        serializedVersion: 2
+        x: 681
+        y: 13
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33bb8d785dc8d7ff0800000000000000
+      internalID: -36718373214045389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Terkirim_69
+      rect:
+        serializedVersion: 2
+        x: 701
+        y: 17
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e3c8f97039d5d6d0800000000000000
+      internalID: -2966225977325599774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Terkirim_0: -780477921032284580
+      Terkirim_1: 952434510433473474
+      Terkirim_10: 2149964419969317854
+      Terkirim_11: 6320089181312049675
+      Terkirim_12: -9205953706454040416
+      Terkirim_13: 5563473776170276440
+      Terkirim_14: -7128739649778356157
+      Terkirim_15: -3246715553584361000
+      Terkirim_16: 5837301173560287197
+      Terkirim_17: 6698073294187899300
+      Terkirim_18: 7581573775477166184
+      Terkirim_19: 2879469828884497479
+      Terkirim_2: -2786587265240281579
+      Terkirim_20: 8718110829360587197
+      Terkirim_21: -247082593208370462
+      Terkirim_22: -8061805737399893295
+      Terkirim_23: -1848178282291130381
+      Terkirim_24: 7911751375079599596
+      Terkirim_25: -8496137037089912141
+      Terkirim_26: 314596795661243029
+      Terkirim_27: 7857672494699255776
+      Terkirim_28: -5785838814698173688
+      Terkirim_29: 8865053765876200006
+      Terkirim_3: 8724808841909711073
+      Terkirim_30: -1165859558890719732
+      Terkirim_31: -972372434514600187
+      Terkirim_32: -4770641180101930377
+      Terkirim_33: -933506635705195250
+      Terkirim_34: -1181668757673337904
+      Terkirim_35: 5977698290198337930
+      Terkirim_36: 4084454200628928644
+      Terkirim_37: -54408192706296597
+      Terkirim_38: 1057066021409286328
+      Terkirim_39: 6974159019915972084
+      Terkirim_4: 2927745969467616
+      Terkirim_40: -4751531869923850198
+      Terkirim_41: 1294278224650118404
+      Terkirim_42: 1804882562045893434
+      Terkirim_43: 3989242510846205062
+      Terkirim_44: 7966524326682419188
+      Terkirim_45: 1843788596431572830
+      Terkirim_46: 4046225508883844918
+      Terkirim_47: -6222375058588809610
+      Terkirim_48: -5863383590804807608
+      Terkirim_49: 4427801672523089096
+      Terkirim_5: -3488916749907634184
+      Terkirim_50: 1704597728800898508
+      Terkirim_51: 2049130295292480629
+      Terkirim_52: -1931894489719714126
+      Terkirim_53: 4769469252932485286
+      Terkirim_54: 6092667523761270041
+      Terkirim_55: -7725124438122699839
+      Terkirim_56: -2673092691330258517
+      Terkirim_57: -1780493778465962853
+      Terkirim_58: -5310067366652822317
+      Terkirim_59: -4950524621333186319
+      Terkirim_6: 1844662380506203596
+      Terkirim_60: 628510892571792632
+      Terkirim_61: -7129943636767454801
+      Terkirim_62: -6689660919110912146
+      Terkirim_63: 8699263061387160490
+      Terkirim_64: 3182070745520458290
+      Terkirim_65: 8384436415251226374
+      Terkirim_66: 7823633338852653007
+      Terkirim_67: -4911378164499818524
+      Terkirim_68: -36718373214045389
+      Terkirim_69: -2966225977325599774
+      Terkirim_7: 4893315645171332267
+      Terkirim_8: 3397888135999234244
+      Terkirim_9: 4657906557424342748
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

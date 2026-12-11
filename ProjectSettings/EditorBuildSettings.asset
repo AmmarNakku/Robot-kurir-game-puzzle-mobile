@@ -6,8 +6,41 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/SampleScene.unity
-    guid: 8c9cfa26abfee488c85f1582747f6a02
+    path: Assets/Scenes/MenuUtama.unity
+    guid: 74386c08269775e4a9b64b3572942989
+  - enabled: 1
+    path: Assets/Scenes/PilihTahap.unity
+    guid: 5aab616ee17291e418a5437b5508562a
+  - enabled: 1
+    path: Assets/Scenes/Tutorial.unity
+    guid: 786ab31b77442ae44a74e1149fd40256
+  - enabled: 1
+    path: Assets/Scenes/UjiCoba.unity
+    guid: e69bffcc578f8a54e8dd918bfa1c1ccf
+  - enabled: 1
+    path: Assets/Scenes/Final.unity
+    guid: 52dc1404c92b2d0489d98930e75637ae
+  - enabled: 1
+    path: Assets/Scenes/Cerita.unity
+    guid: 57da252137134120b40b2a33a49f6296
+  - enabled: 1
+    path: Assets/Scenes/Bengkel.unity
+    guid: 83eaf21a55104bc2823b5856567d3779
+  - enabled: 1
+    path: Assets/Scenes/PilihLevelBengkel.unity
+    guid: b4fd900d81844fadafdc61a0b104ff84
+  - enabled: 1
+    path: Assets/Scenes/PilihLevelPasar.unity
+    guid: 5afd3a920267421aba04fef10fc9782b
+  - enabled: 1
+    path: Assets/Scenes/Pasar.unity
+    guid: 8ba42caa820940a5bf91a3200a23b8f4
+  - enabled: 1
+    path: Assets/Scenes/PilihLevelTamanKota.unity
+    guid: 59c837530f1440eb9c24b9f22178c0bd
+  - enabled: 1
+    path: Assets/Scenes/TamanKota.unity
+    guid: 945a0fb129c048d4832cf623841e1d46
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0

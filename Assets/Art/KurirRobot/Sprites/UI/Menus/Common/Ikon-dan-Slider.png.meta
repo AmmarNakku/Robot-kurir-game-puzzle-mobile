@@ -1,0 +1,504 @@
+fileFormatVersion: 2
+guid: 6c1031845bf9c9f428690200c0059601
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2703746751852682818
+    second: Ikon-dan-Slider_0
+  - first:
+      213: 8201528002352014871
+    second: Ikon-dan-Slider_1
+  - first:
+      213: -1110918157878206323
+    second: Ikon-dan-Slider_2
+  - first:
+      213: -4214396122975101352
+    second: Ikon-dan-Slider_3
+  - first:
+      213: -2046809839322595198
+    second: Ikon-dan-Slider_4
+  - first:
+      213: 1037600817258101701
+    second: Ikon-dan-Slider_5
+  - first:
+      213: -1977791692732302356
+    second: Ikon-dan-Slider_6
+  - first:
+      213: -2564107498542156819
+    second: Ikon-dan-Slider_7
+  - first:
+      213: 3162406335351072169
+    second: Ikon-dan-Slider_8
+  - first:
+      213: -5251263050975593405
+    second: Ikon-dan-Slider_9
+  - first:
+      213: -2747444156336119927
+    second: Ikon-dan-Slider_10
+  - first:
+      213: -6287627239658726138
+    second: Ikon-dan-Slider_11
+  - first:
+      213: -4574237423343729895
+    second: Ikon-dan-Slider_12
+  - first:
+      213: -5199398493050311374
+    second: Ikon-dan-Slider_13
+  - first:
+      213: -1075767151146617987
+    second: Ikon-dan-Slider_14
+  - first:
+      213: 8612223234036179098
+    second: Ikon-dan-Slider_15
+  - first:
+      213: -5359223073816904541
+    second: Ikon-dan-Slider_16
+  - first:
+      213: 4484151440870938723
+    second: Ikon-dan-Slider_17
+  - first:
+      213: 1538505027048369853
+    second: Ikon-dan-Slider_18
+  - first:
+      213: 1251484890533563221
+    second: Ikon-dan-Slider_19
+  - first:
+      213: -2172016407764651325
+    second: Ikon-dan-Slider_20
+  - first:
+      213: 5983413614547373553
+    second: Ikon-dan-Slider_21
+  - first:
+      213: 4035545748840653294
+    second: Ikon-dan-Slider_22
+  - first:
+      213: 8308668532026266580
+    second: Ikon-dan-Slider_23
+  - first:
+      213: -2110998484434277250
+    second: Ikon-dan-Slider_24
+  - first:
+      213: -8282376809045312702
+    second: Ikon-dan-Slider_25
+  - first:
+      213: -7132777987783777622
+    second: Ikon-dan-Slider_26
+  - first:
+      213: -1106243007660582626
+    second: Ikon-dan-Slider_27
+  - first:
+      213: -7574320998488753676
+    second: Ikon-dan-Slider_28
+  - first:
+      213: -7288363132331044069
+    second: Ikon-dan-Slider_29
+  - first:
+      213: 3218069644695306907
+    second: Ikon-dan-Slider_30
+  - first:
+      213: 8318085954600633686
+    second: Ikon-dan-Slider_31
+  - first:
+      213: -3029784136543758758
+    second: Ikon-dan-Slider_32
+  - first:
+      213: -7502466187844278795
+    second: Ikon-dan-Slider_33
+  - first:
+      213: -8652944333031401379
+    second: Ikon-dan-Slider_34
+  - first:
+      213: -2620046396965132747
+    second: Ikon-dan-Slider_35
+  - first:
+      213: -9094345195396049324
+    second: Ikon-dan-Slider_36
+  - first:
+      213: 3286865614811116316
+    second: Ikon-dan-Slider_37
+  - first:
+      213: -5341051414788178494
+    second: Ikon-dan-Slider_38
+  - first:
+      213: -469173135646521770
+    second: Ikon-dan-Slider_39
+  - first:
+      213: 4257795554075840673
+    second: Ikon-dan-Slider_40
+  - first:
+      213: 6929146266063256977
+    second: Ikon-dan-Slider_41
+  - first:
+      213: -5696899564640193399
+    second: Ikon-dan-Slider_42
+  - first:
+      213: 8221237045084727392
+    second: Ikon-dan-Slider_43
+  - first:
+      213: -145324548342853208
+    second: Ikon-dan-Slider_44
+  - first:
+      213: -5622008846187821645
+    second: Ikon-dan-Slider_45
+  - first:
+      213: 6340653515262205550
+    second: Ikon-dan-Slider_46
+  - first:
+      213: 2013595370054275465
+    second: Ikon-dan-Slider_47
+  - first:
+      213: -4954531947121175897
+    second: Ikon-dan-Slider_48
+  - first:
+      213: 3737485907417846704
+    second: Ikon-dan-Slider_49
+  - first:
+      213: 1229711982133674641
+    second: Ikon-dan-Slider_50
+  - first:
+      213: -8266551957755798626
+    second: Ikon-dan-Slider_51
+  - first:
+      213: -6463401657556344145
+    second: Ikon-dan-Slider_52
+  - first:
+      213: 4627051622358944098
+    second: Ikon-dan-Slider_53
+  - first:
+      213: 629032445553788974
+    second: Ikon-dan-Slider_54
+  - first:
+      213: -3999050644719474441
+    second: Ikon-dan-Slider_55
+  - first:
+      213: 3155201452148037881
+    second: Ikon-dan-Slider_56
+  - first:
+      213: 7597556026135300679
+    second: Ikon-dan-Slider_57
+  - first:
+      213: 5232288653347329718
+    second: Ikon-dan-Slider_58
+  - first:
+      213: -844095715088215024
+    second: Ikon-dan-Slider_59
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Ikon_Pilih_Tahap
+      rect:
+        serializedVersion: 2
+        x: 81
+        y: 879
+        width: 274
+        height: 275
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8e439d5fc5eb2804dbc795f51cc0f1a7
+      internalID: 1998403236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ikon_Pengaturan
+      rect:
+        serializedVersion: 2
+        x: 466
+        y: 859
+        width: 322
+        height: 322
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 88131f6ccbc1a1b49950af867faef489
+      internalID: 131532878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ikon_Keluar
+      rect:
+        serializedVersion: 2
+        x: 893
+        y: 860
+        width: 310
+        height: 317
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c504ce511be44c441bfb8c6d1e2aef49
+      internalID: -916962231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ikon_Menu_Utama
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 458
+        width: 318
+        height: 297
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3e60cde480b90934cbe7e040d8f65a10
+      internalID: 1231955710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ikon_Terkunci
+      rect:
+        serializedVersion: 2
+        x: 485
+        y: 445
+        width: 284
+        height: 335
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 88afe732e3259244ab413b6a505cda9e
+      internalID: -426249967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ikon_Selesai
+      rect:
+        serializedVersion: 2
+        x: 880
+        y: 442
+        width: 320
+        height: 326
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a507a98cbe72632459e24f06662fd406
+      internalID: -463876842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slider_Track
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 158
+        width: 354
+        height: 94
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 48, y: 0, z: 48, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e974f54b7d6308f478f7de35e6748f05
+      internalID: 1489965244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slider_Fill
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 161
+        width: 342
+        height: 87
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 44, y: 0, z: 44, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5453ea293a683554cbd466f74322e97d
+      internalID: 866708986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slider_Thumb
+      rect:
+        serializedVersion: 2
+        x: 940
+        y: 102
+        width: 204
+        height: 206
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7d61227693636f34580135566f7366bc
+      internalID: -1310220139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5f2a6f14b04c0cd4ba602cb4f4efd9d3
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Ikon_Keluar: -916962231
+      Ikon_Menu_Utama: 1231955710
+      Ikon_Pengaturan: 131532878
+      Ikon_Pilih_Tahap: 1998403236
+      Ikon_Selesai: -463876842
+      Ikon_Terkunci: -426249967
+      Slider_Fill: 866708986
+      Slider_Thumb: -1310220139
+      Slider_Track: 1489965244
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
